@@ -21,15 +21,15 @@ export const RUGS = [
   // Example of a second catalog entry — copy this block for every new rug.
   // Uncomment once assets/models/moroccan-blue/ and assets/thumbnails/moroccan-blue/
   // actually contain that rug's files.
-  // {
-  //   slug: 'moroccan-blue',
-  //   name: 'Moroccan Blue Rug',
-  //   collection: 'Moroccan Rugs Collection',
-  //   description: 'A hand-knotted indigo rug with a bold geometric border.',
-  //   sizes: [
-  //     { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/moroccan-blue/rug-160x230.glb', usdz: './assets/models/moroccan-blue/rug-160x230.usdz' },
-  //   ],
-  // },
+  {
+    slug: 'moroccan-blue',
+    name: 'Moroccan Blue Rug',
+    collection: 'Moroccan Rugs Collection',
+    description: 'A hand-knotted indigo rug with a bold geometric border.',
+    sizes: [
+      { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/moroccan-blue/rug-160x230.glb', usdz: './assets/models/moroccan-blue/rug-160x230.usdz' },
+    ],
+  },
 ];
 
 export function findRug(slug) {
