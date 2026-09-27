@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173a34" />
+    <title>Boccara Rugs — View in your room</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  </head>
+  <body>
+    <main class="product-page">
+      <section class="viewer-panel" aria-label="Rug preview">
+        <div class="brand">Boccara Rugs / Rugs</div>
+        <model-viewer
+          id="rug-viewer"
+          ar
+          ar-modes="scene-viewer quick-look webxr"
+          ar-scale="fixed"
+          ar-placement="floor"
+          camera-controls
+          shadow-intensity="0.8"
+          shadow-softness="1"
+          exposure="1"
+          interaction-prompt="none"
+          alt="The rug in the selected size">
+          <button id="model-ar-trigger" class="ar-button" type="button">View in your room</button>
+          <div class="model-fallback" slot="poster">Loading rug preview…</div>
+        </model-viewer>
+        <p class="viewer-note">Place on floor · True-size model </p>
+      </section>
+
+      <section class="details-panel" aria-labelledby="product-name">
+        <p class="eyebrow" id="product-collection">&nbsp;</p>
+        <h1 id="product-name">&nbsp;</h1>
+        <p class="description" id="product-description">&nbsp;</p>
+
+        <div class="selected-size" aria-live="polite">
+          <span>Selected size</span>
+          <strong id="selected-size-label">160 × 230 cm</strong>
+          <!-- <small id="selected-size-imperial">5' 3&quot; × 7' 7&quot;</small> -->
+        </div>
+
+        <fieldset class="sizes">
+          <legend>Choose a size</legend>
+          <div id="size-options" class="size-options"></div>
+        </fieldset>
+
+        <button id="launch-ar" class="launch-ar" type="button">View in AR</button>
+        <p class="compatibility">AR opens on compatible iPhone, iPad, and Android devices. A 3D preview remains available everywhere else.</p>
+      </section>
+    </main>
+
+    <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-title">
+      <button class="dialog-close" type="button" aria-label="Close QR code">×</button>
+      <p class="eyebrow">Continue on mobile</p>
+      <h2 id="qr-title">Scan to view this rug in your room</h2>
+      <img id="qr-image" class="qr-image" alt="QR code for the selected rug size" />
+      <p id="qr-size" class="qr-size"></p>
+      <p class="compatibility">Open your phone camera and scan this code. The selected size will open ready for AR.</p>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

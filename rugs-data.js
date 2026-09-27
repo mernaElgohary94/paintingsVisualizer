@@ -1,0 +1,45 @@
+// Product catalog. Add one object per rug — everything the site needs (name,
+// collection, description, and every size variant) lives here. To add rug
+// #2, duplicate an entry, change the slug/text, drop its models in
+// assets/models/<slug>/ and its thumbnails in assets/thumbnails/<slug>/, then
+// point each size at the right files. No other file needs to change.
+export const RUGS = [
+  {
+    slug: 'sand-rug',
+    name: 'Sand Rug',
+    collection: 'Turkish Rugs Collection',
+    description: 'A warm, textural wool rug with a subtle hand-drawn grid.',
+    sizes: [
+      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/sand-rug/rug-120x180.glb', usdz: './assets/models/sand-rug/rug-120x180.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/sand-rug/rug-160x230.glb', usdz: './assets/models/sand-rug/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/sand-rug/rug-200x290.glb', usdz: './assets/models/sand-rug/rug-200x290.usdz' },
+      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/sand-rug/rug-250x350.glb', usdz: './assets/models/sand-rug/rug-250x350.usdz' },
+      { id: '300x400', label: '300 × 400 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/sand-rug/rug-300x400.glb', usdz: './assets/models/sand-rug/rug-300x400.usdz' },
+    ],
+  },
+
+  // Example of a second catalog entry — copy this block for every new rug.
+  // Uncomment once assets/models/moroccan-blue/ and assets/thumbnails/moroccan-blue/
+  // actually contain that rug's files.
+  // {
+  //   slug: 'moroccan-blue',
+  //   name: 'Moroccan Blue Rug',
+  //   collection: 'Moroccan Rugs Collection',
+  //   description: 'A hand-knotted indigo rug with a bold geometric border.',
+  //   sizes: [
+  //     { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/moroccan-blue/rug-160x230.glb', usdz: './assets/models/moroccan-blue/rug-160x230.usdz' },
+  //   ],
+  // },
+];
+
+export function findRug(slug) {
+  return RUGS.find((rug) => rug.slug === slug) || RUGS[0];
+}
+
+// Pulls the rug slug out of either a pretty path (/rugs/<slug> or
+// /rugs/<slug>/ar) or a ?rug=<slug> query param, so both URL styles work.
+export function slugFromLocation(location) {
+  const pathMatch = location.pathname.match(/\/rugs\/([^/]+)/);
+  if (pathMatch) return pathMatch[1];
+  return new URLSearchParams(location.search).get('rug');
+}
