@@ -22,7 +22,7 @@ export const RUGS = [
   // Uncomment once assets/models/turkish-grey/ and assets/thumbnails/turkish-grey/
   // actually contain that rug's files.
   {
-    slug: 'Turkish - Grey Rug',
+    slug: 'turkish-grey-rug',
     name: 'Turkish Grey Rug',
     collection: 'Turkish Rugs Collection',
     description: 'A hand-knotted indigo rug with a bold geometric border.',
