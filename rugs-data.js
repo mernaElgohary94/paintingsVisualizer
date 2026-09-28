@@ -19,15 +19,18 @@ export const RUGS = [
   },
 
   // Example of a second catalog entry — copy this block for every new rug.
-  // Uncomment once assets/models/moroccan-blue/ and assets/thumbnails/moroccan-blue/
+  // Uncomment once assets/models/turkish-grey/ and assets/thumbnails/turkish-grey/
   // actually contain that rug's files.
   {
-    slug: 'moroccan-blue',
-    name: 'Moroccan Blue Rug',
-    collection: 'Moroccan Rugs Collection',
+    slug: 'Turkish - Grey Rug',
+    name: 'Turkish Grey Rug',
+    collection: 'Turkish Rugs Collection',
     description: 'A hand-knotted indigo rug with a bold geometric border.',
     sizes: [
-      { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/moroccan-blue/rug-160x230.glb', usdz: './assets/models/moroccan-blue/rug-160x230.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-grey/rug-160x230.glb', usdz: './assets/models/turkish-grey/rug-160x230.usdz' },
+      { id: '200x300', label: '200 × 300 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/turkish-grey/rug-200x300.glb', usdz: './assets/models/turkish-grey/rug-200x300.usdz' },
+      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-grey/rug-250x350.glb', usdz: './assets/models/turkish-grey/rug-250x350.usdz' },
+      
     ],
   },
 ];
