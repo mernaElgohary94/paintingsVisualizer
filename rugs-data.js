@@ -33,6 +33,18 @@ export const RUGS = [
       
     ],
   },
+  {
+    slug: 'turkish-brown-rug',
+    name: 'Turkish Brown Rug',
+    collection: 'Turkish Rugs Collection',
+    description: 'A hand-knotted brown rug with a bold geometric border.',
+    sizes: [
+      { id: '200x300', label: '200 × 300 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-brown/rug-200x300.glb', usdz: './assets/models/turkish-brown/rug-200x300.usdz' },
+      { id: '230x160', label: '230 × 160 cm', imperial: "7' 7\" × 5' 3\"", glb: './assets/models/turkish-brown/rug-230x160.glb', usdz: './assets/models/turkish-brown/rug-230x160.usdz' },
+      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-brown/rug-250x350.glb', usdz: './assets/models/turkish-brown/rug-250x350.usdz' },
+      
+    ],
+  },
 ];
 
 export function findRug(slug) {
