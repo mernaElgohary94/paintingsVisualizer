@@ -5,7 +5,7 @@ export function balanceRugMaterials(viewer) {
   if (!viewer.model) return;
 
   for (const material of viewer.model.materials) {
-    material.setSpecularFactor(1);
-    material.setSpecularColorFactor([1, 1, 1]);
+    material.setSpecularFactor(0);
+    material.setSpecularColorFactor([0, 0, 0]);
   }
 }
