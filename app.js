@@ -67,7 +67,7 @@ function openArOrQr() {
 
 function selectVariant(variant) {
   activeVariant = variant;
-  viewer.src = isAndroidDevice && variant.androidGlb ? variant.androidGlb : variant.glb;
+  viewer.src = variant.glb;
   // With no ios-src, model-viewer converts the loaded GLB to a temporary USDZ
   // when iOS Quick Look opens. This matches the furniture configurator and
   // avoids using the Blender-authored USDZ files for iPhone AR.
@@ -93,9 +93,9 @@ activeRug.sizes.forEach((variant) => {
   options.append(label);
 });
 
-// Keep this adjustment specific to iPhone/iPad Quick Look. Android continues
-// to use the unchanged Scene Viewer material path.
-if (isIosDevice) {
+// Quick Look and WebXR render the Blender specular extension literally. Keep
+// its reflection at standard PBR levels on the two browser-rendered paths.
+if (isIosDevice || isAndroidDevice) {
   viewer.addEventListener('load', () => balanceRugMaterials(viewer));
 }
 selectVariant(initialVariant);

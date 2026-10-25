@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#173a34" />
     <title>Boccara Rugs — View in your room</title>
     <link rel="stylesheet" href="./styles.css" />
-    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <script type="module" src="https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
   </head>
   <body>
     <main class="product-page">
@@ -15,13 +15,17 @@
         <model-viewer
           id="rug-viewer"
           ar
-          ar-modes="scene-viewer quick-look webxr"
+          ar-modes="webxr quick-look"
+          quick-look-browsers="safari chrome"
           ar-scale="fixed"
           ar-placement="floor"
           camera-controls
           shadow-intensity="0.8"
           shadow-softness="1"
           exposure="1"
+          environment-image="neutral"
+          tone-mapping="neutral"
+          xr-environment
           interaction-prompt="none"
           alt="The rug in the selected size">
           <button id="model-ar-trigger" class="ar-button" type="button">View in your room</button>
