@@ -52,20 +52,34 @@ function directArUrl(variant) {
   return url.href;
 }
 
+function modelUrl(variant) {
+  // Catalog paths are relative for local development. Resolve them from the
+  // site origin so rewritten /rugs/:slug pages and QR routes still fetch the
+  // real /assets/... file rather than a nonexistent /rugs/assets/... file.
+  return new URL(variant.glb, window.location.origin).href;
+}
+
 function openAndroidSceneViewer(variant) {
-  const modelUrl = new URL(variant.glb, window.location.href).href;
+  const sourceUrl = modelUrl(variant);
   const fallbackUrl = new URL(directArUrl(variant));
   fallbackUrl.searchParams.set('fallback', '1');
 
-  const sceneViewer = new URL('https://arvr.google.com/scene-viewer/1.0');
-  sceneViewer.searchParams.set('file', modelUrl);
+  const sceneViewer = new URL('https://arvr.google.com/scene-viewer/1.2');
+  sceneViewer.searchParams.set('file', sourceUrl);
   sceneViewer.searchParams.set('mode', 'ar_preferred');
   sceneViewer.searchParams.set('resizable', 'false');
+  sceneViewer.searchParams.set('disable_occlusion', 'true');
   sceneViewer.searchParams.set('title', `${activeRug.name} — ${variant.label}`);
 
-  // Launch from the tap itself. This is more reliable than asking the browser
-  // to infer a native Scene Viewer route through a model-viewer fallback.
-  window.location.href = `intent://${sceneViewer.host}${sceneViewer.pathname}${sceneViewer.search}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(fallbackUrl.href)};end;`;
+  // Match model-viewer's native Android handoff: Chrome reliably honors a
+  // clicked intent link, whereas assigning an intent URI to location may be
+  // blocked or immediately dismissed on some Android browsers.
+  const link = document.createElement('a');
+  link.href = `intent://${sceneViewer.host}${sceneViewer.pathname}${sceneViewer.search}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(fallbackUrl.href)};end;`;
+  link.hidden = true;
+  document.body.append(link);
+  link.click();
+  setTimeout(() => link.remove(), 0);
 }
 
 function openArOrQr() {
@@ -88,7 +102,7 @@ function openArOrQr() {
 
 function selectVariant(variant) {
   activeVariant = variant;
-  viewer.src = variant.glb;
+  viewer.src = modelUrl(variant);
   // With no ios-src, model-viewer converts the loaded GLB to a temporary USDZ
   // when iOS Quick Look opens. This matches the furniture configurator and
   // avoids using the Blender-authored USDZ files for iPhone AR.
