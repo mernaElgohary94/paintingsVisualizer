@@ -25,6 +25,7 @@ let activeVariant = activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
 
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 const isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isAndroidDevice = /Android/i.test(navigator.userAgent);
 
 function productUrl(variant) {
   const url = new URL(window.location.href);
@@ -51,7 +52,28 @@ function directArUrl(variant) {
   return url.href;
 }
 
+function openAndroidSceneViewer(variant) {
+  const modelUrl = new URL(variant.glb, window.location.href).href;
+  const fallbackUrl = new URL(directArUrl(variant));
+  fallbackUrl.searchParams.set('fallback', '1');
+
+  const sceneViewer = new URL('https://arvr.google.com/scene-viewer/1.0');
+  sceneViewer.searchParams.set('file', modelUrl);
+  sceneViewer.searchParams.set('mode', 'ar_preferred');
+  sceneViewer.searchParams.set('resizable', 'false');
+  sceneViewer.searchParams.set('title', `${activeRug.name} — ${variant.label}`);
+
+  // Launch from the tap itself. This is more reliable than asking the browser
+  // to infer a native Scene Viewer route through a model-viewer fallback.
+  window.location.href = `intent://${sceneViewer.host}${sceneViewer.pathname}${sceneViewer.search}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(fallbackUrl.href)};end;`;
+}
+
 function openArOrQr() {
+  if (isAndroidDevice) {
+    openAndroidSceneViewer(activeVariant);
+    return;
+  }
+
   if (isMobileDevice) {
     viewer.activateAR();
     return;
