@@ -55,8 +55,9 @@ npx serve .
 
 For device AR testing, deploy to any HTTPS host. On iPhone and iPad, `model-viewer`
 generates a temporary USDZ from the selected GLB when the visitor starts Apple Quick
-Look; no Blender-authored USDZ is used. Compatible Android browsers use WebXR AR with
-the same GLB. Desktop and unsupported devices retain the interactive 3D view.
+Look; no Blender-authored USDZ is used. Compatible Android devices open the GLB in
+Google Scene Viewer, which provides its native AR and object-view controls. Desktop and
+unsupported devices retain the interactive 3D view.
 
 ## Desktop QR handoff
 
