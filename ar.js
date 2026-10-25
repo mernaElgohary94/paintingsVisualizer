@@ -31,26 +31,6 @@ fallback.href = fallbackUrl.href;
 const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const isAndroid = /Android/i.test(navigator.userAgent);
 
-function launchAndroidSceneViewer() {
-  const sceneFallback = new URL(window.location.href);
-  sceneFallback.searchParams.set('size', selected.id);
-  sceneFallback.searchParams.set('fallback', '1');
-
-  const sceneViewer = new URL('https://arvr.google.com/scene-viewer/1.2');
-  sceneViewer.searchParams.set('file', modelUrl);
-  sceneViewer.searchParams.set('mode', 'ar_preferred');
-  sceneViewer.searchParams.set('resizable', 'false');
-  sceneViewer.searchParams.set('disable_occlusion', 'true');
-  sceneViewer.searchParams.set('title', `${activeRug.name} — ${selected.label}`);
-
-  const link = document.createElement('a');
-  link.href = `intent://${sceneViewer.host}${sceneViewer.pathname}${sceneViewer.search}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(sceneFallback.href)};end;`;
-  link.hidden = true;
-  document.body.append(link);
-  link.click();
-  setTimeout(() => link.remove(), 0);
-}
-
 if (isIos) {
   // No ios-src: model-viewer creates a temporary USDZ from this GLB for Quick
   // Look, avoiding the Blender-authored USDZ while retaining the selected size.
@@ -65,8 +45,13 @@ if (isIos) {
   // This matters when the URL was opened from the desktop QR code.
   title.textContent = 'Ready for AR';
   status.textContent = `Tap below to open the ${selected.label} rug in Google Scene Viewer.`;
+  // Retain the normal inline 3D preview while the user decides whether to
+  // launch the native AR viewer.
+  arViewer.src = modelUrl;
+  arViewer.alt = `${activeRug.name}, ${selected.label}`;
+  arViewer.hidden = false;
   androidLaunch.hidden = false;
-  androidLaunch.addEventListener('click', launchAndroidSceneViewer);
+  androidLaunch.addEventListener('click', () => arViewer.activateAR());
 } else if (isAndroid) {
   // Keep a usable in-browser 3D preview if Google Scene Viewer is unavailable.
   title.textContent = '3D preview';

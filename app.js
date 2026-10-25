@@ -25,7 +25,6 @@ let activeVariant = activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
 
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 const isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-const isAndroidDevice = /Android/i.test(navigator.userAgent);
 
 function productUrl(variant) {
   const url = new URL(window.location.href);
@@ -59,36 +58,10 @@ function modelUrl(variant) {
   return new URL(variant.glb, window.location.origin).href;
 }
 
-function openAndroidSceneViewer(variant) {
-  const sourceUrl = modelUrl(variant);
-  const fallbackUrl = new URL(directArUrl(variant));
-  fallbackUrl.searchParams.set('fallback', '1');
-
-  const sceneViewer = new URL('https://arvr.google.com/scene-viewer/1.2');
-  sceneViewer.searchParams.set('file', sourceUrl);
-  sceneViewer.searchParams.set('mode', 'ar_preferred');
-  sceneViewer.searchParams.set('resizable', 'false');
-  sceneViewer.searchParams.set('disable_occlusion', 'true');
-  sceneViewer.searchParams.set('title', `${activeRug.name} — ${variant.label}`);
-
-  // Match model-viewer's native Android handoff: Chrome reliably honors a
-  // clicked intent link, whereas assigning an intent URI to location may be
-  // blocked or immediately dismissed on some Android browsers.
-  const link = document.createElement('a');
-  link.href = `intent://${sceneViewer.host}${sceneViewer.pathname}${sceneViewer.search}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(fallbackUrl.href)};end;`;
-  link.hidden = true;
-  document.body.append(link);
-  link.click();
-  setTimeout(() => link.remove(), 0);
-}
-
 function openArOrQr() {
-  if (isAndroidDevice) {
-    openAndroidSceneViewer(activeVariant);
-    return;
-  }
-
   if (isMobileDevice) {
+    // model-viewer owns the supported Scene Viewer intent, including its
+    // native fallback behavior on Android.
     viewer.activateAR();
     return;
   }
