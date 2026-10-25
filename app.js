@@ -24,6 +24,7 @@ productDescription.textContent = activeRug.description;
 let activeVariant = activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
 
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+const isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
 function productUrl(variant) {
   const url = new URL(window.location.href);
@@ -91,7 +92,11 @@ activeRug.sizes.forEach((variant) => {
   options.append(label);
 });
 
-viewer.addEventListener('load', () => balanceRugMaterials(viewer));
+// Keep this adjustment specific to iPhone/iPad Quick Look. Android continues
+// to use the unchanged Scene Viewer material path.
+if (isIosDevice) {
+  viewer.addEventListener('load', () => balanceRugMaterials(viewer));
+}
 selectVariant(initialVariant);
 launchButton.addEventListener('click', openArOrQr);
 modelArTrigger.addEventListener('click', openArOrQr);
