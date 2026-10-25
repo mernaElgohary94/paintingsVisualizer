@@ -10,7 +10,16 @@ export const RUGS = [
     collection: 'Turkish Rugs Collection',
     description: 'A warm, textural wool rug with a subtle hand-drawn grid.',
     sizes: [
-      { id: '150x225', label: '150 × 225 cm', imperial: "4' 11\" × 7' 5\"", glb: './assets/models/sand-rug/rug-150x225.glb'},
+      {
+        id: '150x225',
+        label: '150 × 225 cm',
+        imperial: "4' 11\" × 7' 5\"",
+        // Keep today's GLB for the iOS Quick Look conversion. Scene Viewer
+        // uses the last known-compatible export until this new export is
+        // re-exported with Scene Viewer-compatible material extensions.
+        glb: './assets/models/sand-rug/rug-150x225.glb',
+        androidGlb: './assets/models/sand-rug/rug-150x225-android.glb',
+      },
       { id: '200x300', label: '200 × 300 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/sand-rug/rug-200x300.glb' },
       { id: '250x350', label: '250 × 350 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/sand-rug/rug-250x350.glb' },
       { id: '300x400', label: '300 × 400 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/sand-rug/rug-300x400.glb' },

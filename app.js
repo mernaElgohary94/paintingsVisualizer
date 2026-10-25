@@ -25,6 +25,7 @@ let activeVariant = activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
 
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 const isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isAndroidDevice = /Android/i.test(navigator.userAgent);
 
 function productUrl(variant) {
   const url = new URL(window.location.href);
@@ -66,7 +67,7 @@ function openArOrQr() {
 
 function selectVariant(variant) {
   activeVariant = variant;
-  viewer.src = variant.glb;
+  viewer.src = isAndroidDevice && variant.androidGlb ? variant.androidGlb : variant.glb;
   // With no ios-src, model-viewer converts the loaded GLB to a temporary USDZ
   // when iOS Quick Look opens. This matches the furniture configurator and
   // avoids using the Blender-authored USDZ files for iPhone AR.

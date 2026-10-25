@@ -42,7 +42,7 @@ if (isIos) {
   // Native Android flow, retained unchanged from the original implementation.
   status.textContent = `Opening ${selected.label} in Google Scene Viewer…`;
 
-  const modelUrl = new URL(selected.glb, window.location.href).href;
+  const modelUrl = new URL(selected.androidGlb || selected.glb, window.location.href).href;
   const sceneFallback = new URL(window.location.href);
   sceneFallback.searchParams.set('size', selected.id);
   sceneFallback.searchParams.set('fallback', '1');
