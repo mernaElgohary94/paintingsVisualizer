@@ -25,7 +25,6 @@ let activeVariant = activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
 
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 const isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-const isAndroidDevice = /Android/i.test(navigator.userAgent);
 
 function productUrl(variant) {
   const url = new URL(window.location.href);
@@ -93,9 +92,9 @@ activeRug.sizes.forEach((variant) => {
   options.append(label);
 });
 
-// Quick Look and WebXR render the Blender specular extension literally. Keep
-// its reflection at standard PBR levels on the two browser-rendered paths.
-if (isIosDevice || isAndroidDevice) {
+// Quick Look uses the browser-rendered material. Scene Viewer downloads the
+// original GLB directly, so Android compatibility must be handled at export.
+if (isIosDevice) {
   viewer.addEventListener('load', () => balanceRugMaterials(viewer));
 }
 selectVariant(initialVariant);
