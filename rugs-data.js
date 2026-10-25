@@ -14,9 +14,8 @@ export const RUGS = [
         id: '150x225',
         label: '150 × 225 cm',
         imperial: "4' 11\" × 7' 5\"",
-        // Keep today's GLB for the iOS Quick Look conversion. Scene Viewer
-        // uses the last known-compatible export until this new export is
-        // re-exported with Scene Viewer-compatible material extensions.
+        // Keep today's GLB for the iOS Quick Look conversion. The Android
+        // copy has unsupported Scene Viewer material extensions removed.
         glb: './assets/models/sand-rug/rug-150x225.glb',
         androidGlb: './assets/models/sand-rug/rug-150x225-android.glb',
       },
