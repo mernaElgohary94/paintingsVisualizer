@@ -10,11 +10,11 @@ export const RUGS = [
     collection: 'Turkish Rugs Collection',
     description: 'A warm, textural wool rug with a subtle hand-drawn grid.',
     sizes: [
-      { id: '150x225', label: '150 × 225 cm', imperial: "4' 11\" × 7' 5\"", glb: './assets/models/sand-rug/rug-150x225.glb', usdz: './assets/models/sand-rug/rug-150x225.usdz' },
-      { id: '200x300', label: '200 × 300 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/sand-rug/rug-200x300.glb', usdz: './assets/models/sand-rug/rug-200x300.usdz' },
-      { id: '250x350', label: '250 × 350 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/sand-rug/rug-250x350.glb', usdz: './assets/models/sand-rug/rug-250x350.usdz' },
-      { id: '300x400', label: '300 × 400 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/sand-rug/rug-300x400.glb', usdz: './assets/models/sand-rug/rug-300x400.usdz' },
-      { id: '300x500', label: '300 × 500 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/sand-rug/rug-300x500.glb', usdz: './assets/models/sand-rug/rug-300x500.usdz' },
+      { id: '150x225', label: '150 × 225 cm', imperial: "4' 11\" × 7' 5\"", glb: './assets/models/sand-rug/rug-150x225.glb'},
+      { id: '200x300', label: '200 × 300 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/sand-rug/rug-200x300.glb' },
+      { id: '250x350', label: '250 × 350 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/sand-rug/rug-250x350.glb' },
+      { id: '300x400', label: '300 × 400 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/sand-rug/rug-300x400.glb' },
+      { id: '300x500', label: '300 × 500 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/sand-rug/rug-300x500.glb'},
     ],
   },
 
@@ -27,9 +27,9 @@ export const RUGS = [
     collection: 'Turkish Rugs Collection',
     description: 'A hand-knotted indigo rug with a bold geometric border.',
     sizes: [
-      { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-grey/rug-160x230.glb', usdz: './assets/models/turkish-grey/rug-160x230.usdz' },
-      { id: '200x300', label: '200 × 300 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/turkish-grey/rug-200x300.glb', usdz: './assets/models/turkish-grey/rug-200x300.usdz' },
-      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-grey/rug-250x350.glb', usdz: './assets/models/turkish-grey/rug-250x350.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-grey/rug-160x230.glb'},
+      { id: '200x300', label: '200 × 300 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/turkish-grey/rug-200x300.glb'},
+      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-grey/rug-250x350.glb'},
       
     ],
   },
@@ -39,9 +39,9 @@ export const RUGS = [
     collection: 'Turkish Rugs Collection',
     description: 'A hand-knotted brown rug with a bold geometric border.',
     sizes: [
-      { id: '200x300', label: '200 × 300 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-brown/rug-200x300.glb', usdz: './assets/models/turkish-brown/rug-200x300.usdz' },
-      { id: '230x160', label: '230 × 160 cm', imperial: "7' 7\" × 5' 3\"", glb: './assets/models/turkish-brown/rug-230x160.glb', usdz: './assets/models/turkish-brown/rug-230x160.usdz' },
-      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-brown/rug-250x350.glb', usdz: './assets/models/turkish-brown/rug-250x350.usdz' },
+      { id: '200x300', label: '200 × 300 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-brown/rug-200x300.glb' },
+      { id: '230x160', label: '230 × 160 cm', imperial: "7' 7\" × 5' 3\"", glb: './assets/models/turkish-brown/rug-230x160.glb' },
+      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-brown/rug-250x350.glb' },
       
     ],
   },
@@ -51,9 +51,9 @@ export const RUGS = [
     collection: 'Turkish Rugs Collection',
     description: 'A hand-knotted beige rug with a bold geometric border.',
     sizes: [
-      { id: '200x300', label: '200 × 300 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-beige/rug-200x300.glb', usdz: './assets/models/turkish-beige/rug-200x300.usdz' },
-      { id: '230x160', label: '230 × 160 cm', imperial: "7' 7\" × 5' 3\"", glb: './assets/models/turkish-beige/rug-230x160.glb', usdz: './assets/models/turkish-beige/rug-230x160.usdz' },
-      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-beige/rug-250x350.glb', usdz: './assets/models/turkish-beige/rug-250x350.usdz' },
+      { id: '200x300', label: '200 × 300 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-beige/rug-200x300.glb' },
+      { id: '230x160', label: '230 × 160 cm', imperial: "7' 7\" × 5' 3\"", glb: './assets/models/turkish-beige/rug-230x160.glb' },
+      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-beige/rug-250x350.glb' },
       
     ],
   },
@@ -63,13 +63,13 @@ export const RUGS = [
     collection: 'Turkish Rugs Collection',
     description: 'A hand-knotted flower rug with a bold geometric border.',
     sizes: [
-      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/turkish-flower/rug-150x80.glb', usdz: './assets/models/turkish-flower/rug-150x80.usdz' },
-      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/turkish-flower/rug-120x180.glb', usdz: './assets/models/turkish-flower/rug-120x180.usdz' },
-      { id: '150x250', label: '150 × 250 cm', imperial: "4' 11\" × 8' 2\"", glb: './assets/models/turkish-flower/rug-150x250.glb', usdz: './assets/models/turkish-flower/rug-150x250.usdz' },
-      { id: '200x300', label: '200 × 300 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-flower/rug-200x300.glb', usdz: './assets/models/turkish-flower/rug-200x300.usdz' },
-      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-flower/rug-250x350.glb', usdz: './assets/models/turkish-flower/rug-250x350.usdz' },
-      { id: '300x400', label: '300 × 400 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/turkish-flower/rug-300x400.glb', usdz: './assets/models/turkish-flower/rug-300x400.usdz' },
-      { id: '300x500', label: '300 × 500 cm', imperial: "9' 10\" × 16' 5\"", glb: './assets/models/turkish-flower/rug-300x500.glb', usdz: './assets/models/turkish-flower/rug-300x500.usdz' },
+      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/turkish-flower/rug-150x80.glb' },
+      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/turkish-flower/rug-120x180.glb' },
+      { id: '150x250', label: '150 × 250 cm', imperial: "4' 11\" × 8' 2\"", glb: './assets/models/turkish-flower/rug-150x250.glb' },
+      { id: '200x300', label: '200 × 300 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/turkish-flower/rug-200x300.glb' },
+      { id: '250x350', label: '250 × 350 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/turkish-flower/rug-250x350.glb' },
+      { id: '300x400', label: '300 × 400 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/turkish-flower/rug-300x400.glb' },
+      { id: '300x500', label: '300 × 500 cm', imperial: "9' 10\" × 16' 5\"", glb: './assets/models/turkish-flower/rug-300x500.glb' },
       
       
     ],
