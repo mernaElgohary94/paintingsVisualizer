@@ -65,7 +65,10 @@ function openArOrQr() {
 function selectVariant(variant) {
   activeVariant = variant;
   viewer.src = variant.glb;
-  viewer.setAttribute('ios-src', variant.usdz);
+  // With no ios-src, model-viewer converts the loaded GLB to a temporary USDZ
+  // when iOS Quick Look opens. This matches the furniture configurator and
+  // avoids using the Blender-authored USDZ files for iPhone AR.
+  viewer.removeAttribute('ios-src');
   viewer.alt = `${activeRug.name}, ${variant.label}`;
   selectedLabel.textContent = variant.label;
   if (selectedImperial) selectedImperial.textContent = variant.imperial;

@@ -46,4 +46,6 @@ legend { margin-bottom: 12px; font-weight: 700; }
 .ar-launch-page { display: grid; min-height: 100svh; place-items: center; padding: 24px; }
 .ar-launch { width: min(460px, 100%); text-align: center; }
 .ar-launch .launch-ar { display: block; margin-top: 30px; text-decoration: none; }
+.ar-launch model-viewer { width: 100%; height: 300px; min-height: 0; margin-top: 12px; background: radial-gradient(circle at 50% 50%, #f4efe2, #cec6b5); }
+.ar-launch model-viewer .launch-ar { position: absolute; left: 50%; bottom: 18px; width: calc(100% - 36px); transform: translateX(-50%); margin: 0; }
 @media (max-width: 800px) { .product-page { grid-template-columns: 1fr; } .viewer-panel { min-height: 510px; padding: 20px; } model-viewer { min-height: 450px; } .viewer-note { left: 20px; } .details-panel { max-width: none; padding: 42px 24px 54px; } }

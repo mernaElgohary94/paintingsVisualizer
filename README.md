@@ -12,14 +12,14 @@ Everything about every rug lives in [`rugs-data.js`](./rugs-data.js). To add rug
    `collection`, and `description`.
 3. Drop its 3D models in `assets/models/<slug>/` and thumbnails in
    `assets/thumbnails/<slug>/`.
-4. List each available size under `sizes`, pointing `glb`/`usdz` at that rug's files.
+4. List each available size under `sizes`, pointing `glb` at that rug's file.
 
 No other file needs to change — `index.html`, `app.js`, and `ar.html`/`ar.js` all read
 from this one data file.
 
 Keep each size's geometry authored in **real-world meters** — a 160 × 230 cm rug should
-be exactly 1.6 × 2.3 meters in both the GLB and USDZ. The page uses `ar-scale="fixed"`,
-which prevents accidental resizing in AR.
+be exactly 1.6 × 2.3 meters in the GLB. The page uses `ar-scale="fixed"`, which prevents
+accidental resizing in AR.
 
 ## URLs
 
@@ -37,7 +37,7 @@ the URL. Locally (or on a host without that rewrite) `?rug=<slug>` works the sam
 ```
 assets/
   models/
-    sand-rug/       # rug-120x180.glb and rug-120x180.usdz, etc.
+    sand-rug/       # rug-120x180.glb, etc.
     <slug>/         # one folder per rug
   thumbnails/
     sand-rug/
@@ -53,9 +53,10 @@ for example:
 npx serve .
 ```
 
-For device AR testing, deploy to any HTTPS host. iOS opens USDZ in Apple Quick Look and
-compatible Android devices open GLB in Google Scene Viewer. Desktop and unsupported
-devices retain the interactive 3D view.
+For device AR testing, deploy to any HTTPS host. On iPhone and iPad, `model-viewer`
+generates a temporary USDZ from the selected GLB when the visitor starts Apple Quick
+Look; no Blender-authored USDZ is used. Compatible Android devices open the GLB in
+Google Scene Viewer. Desktop and unsupported devices retain the interactive 3D view.
 
 ## Desktop QR handoff
 

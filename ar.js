@@ -6,8 +6,10 @@ const selected = activeRug.sizes.find((variant) => variant.id === params.get('si
   || activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
 
 const eyebrow = document.querySelector('#ar-eyebrow');
+const title = document.querySelector('#ar-title');
 const status = document.querySelector('#ar-status');
 const fallback = document.querySelector('#ar-fallback');
+const arViewer = document.querySelector('#ar-rug-viewer');
 
 eyebrow.textContent = activeRug.name;
 document.title = `Opening ${activeRug.name} in AR`;
@@ -27,8 +29,13 @@ const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const isAndroid = /Android/i.test(navigator.userAgent);
 
 if (isIos) {
-  status.textContent = `Opening ${selected.label} in Apple AR Quick Look…`;
-  window.location.replace(new URL(selected.usdz, window.location.href).href);
+  // Do not provide ios-src: model-viewer converts this GLB to a temporary USDZ
+  // for Quick Look when the visitor taps the AR button.
+  title.textContent = 'Ready for AR';
+  status.textContent = `Tap below to open the ${selected.label} rug in Apple AR Quick Look.`;
+  arViewer.src = selected.glb;
+  arViewer.alt = `${activeRug.name}, ${selected.label}`;
+  arViewer.hidden = false;
 } else if (isAndroid && !params.has('fallback')) {
   status.textContent = `Opening ${selected.label} in Google Scene Viewer…`;
   const modelUrl = new URL(selected.glb, window.location.href).href;
