@@ -1,4 +1,5 @@
 import { findRug, slugFromLocation } from './rugs-data.js';
+import { balanceRugMaterials } from './rug-materials.js';
 
 const activeRug = findRug(slugFromLocation(window.location));
 const params = new URLSearchParams(window.location.search);
@@ -10,6 +11,8 @@ const title = document.querySelector('#ar-title');
 const status = document.querySelector('#ar-status');
 const fallback = document.querySelector('#ar-fallback');
 const arViewer = document.querySelector('#ar-rug-viewer');
+
+arViewer.addEventListener('load', () => balanceRugMaterials(arViewer));
 
 eyebrow.textContent = activeRug.name;
 document.title = `Opening ${activeRug.name} in AR`;

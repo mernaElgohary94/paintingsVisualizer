@@ -1,4 +1,5 @@
 import { findRug, slugFromLocation } from './rugs-data.js';
+import { balanceRugMaterials } from './rug-materials.js';
 
 const activeRug = findRug(slugFromLocation(window.location));
 
@@ -90,6 +91,7 @@ activeRug.sizes.forEach((variant) => {
   options.append(label);
 });
 
+viewer.addEventListener('load', () => balanceRugMaterials(viewer));
 selectVariant(initialVariant);
 launchButton.addEventListener('click', openArOrQr);
 modelArTrigger.addEventListener('click', openArOrQr);
