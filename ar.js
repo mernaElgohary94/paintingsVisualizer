@@ -25,29 +25,16 @@ fallbackUrl.searchParams.set('size', selected.id);
 fallbackUrl.searchParams.delete('fallback');
 fallback.href = fallbackUrl.href;
 
-const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-const isAndroid = /Android/i.test(navigator.userAgent);
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-if (isIos) {
-  // Do not provide ios-src: model-viewer converts this GLB to a temporary USDZ
-  // for Quick Look when the visitor taps the AR button.
+if (isMobile) {
+  // This matches the furniture visualizer: WebXR on compatible Android browsers
+  // and an on-demand GLB-to-USDZ conversion for iPhone/iPad Quick Look.
   title.textContent = 'Ready for AR';
-  status.textContent = `Tap below to open the ${selected.label} rug in Apple AR Quick Look.`;
+  status.textContent = `Tap below to view the ${selected.label} rug in your room.`;
   arViewer.src = selected.glb;
   arViewer.alt = `${activeRug.name}, ${selected.label}`;
   arViewer.hidden = false;
-} else if (isAndroid && !params.has('fallback')) {
-  status.textContent = `Opening ${selected.label} in Google Scene Viewer…`;
-  const modelUrl = new URL(selected.glb, window.location.href).href;
-  const sceneFallback = new URL(window.location.href);
-  sceneFallback.searchParams.set('size', selected.id);
-  sceneFallback.searchParams.set('fallback', '1');
-  const sceneViewer = new URL('https://arvr.google.com/scene-viewer/1.0');
-  sceneViewer.searchParams.set('file', modelUrl);
-  sceneViewer.searchParams.set('mode', 'ar_only');
-  sceneViewer.searchParams.set('resizable', 'false');
-  sceneViewer.searchParams.set('title', `${activeRug.name} — ${selected.label}`);
-  window.location.href = `intent://${sceneViewer.host}${sceneViewer.pathname}${sceneViewer.search}#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(sceneFallback.href)};end;`;
 } else {
-  status.textContent = 'AR is not available on this device. You can still view the rug in 3D.';
+  status.textContent = 'Open this link on a compatible iPhone, iPad, or Android browser to view the rug in AR.';
 }

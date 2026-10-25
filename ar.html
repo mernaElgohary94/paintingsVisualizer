@@ -17,12 +17,16 @@
         id="ar-rug-viewer"
         hidden
         ar
-        ar-modes="quick-look"
+        ar-modes="webxr quick-look"
+        quick-look-browsers="safari chrome"
         ar-scale="fixed"
         ar-placement="floor"
         camera-controls
         shadow-intensity="0.8"
         exposure="1"
+        environment-image="neutral"
+        tone-mapping="neutral"
+        xr-environment
         alt="The selected rug in AR">
         <button slot="ar-button" class="launch-ar" type="button">Open in AR</button>
       </model-viewer>
