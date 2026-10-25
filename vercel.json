@@ -2,5 +2,13 @@
   "rewrites": [
     { "source": "/rugs/:slug/ar", "destination": "/ar.html" },
     { "source": "/rugs/:slug", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)\\.glb",
+      "headers": [
+        { "key": "Content-Type", "value": "model/gltf-binary" }
+      ]
+    }
   ]
 }
