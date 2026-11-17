@@ -1,5 +1,4 @@
 import { findRug, slugFromLocation } from './rugs-data.js';
-import { balanceRugMaterials } from './rug-materials.js';
 
 const activeRug = findRug(slugFromLocation(window.location));
 
@@ -51,11 +50,15 @@ function directArUrl(variant) {
   return url.href;
 }
 
-function modelUrl(variant) {
+function assetUrl(path) {
   // Catalog paths are relative for local development. Resolve them from the
   // site origin so rewritten /rugs/:slug pages and QR routes still fetch the
   // real /assets/... file rather than a nonexistent /rugs/assets/... file.
-  return new URL(variant.glb, window.location.origin).href;
+  return new URL(path, window.location.origin).href;
+}
+
+function modelUrl(variant) {
+  return assetUrl(variant.glb);
 }
 
 function openArOrQr() {
@@ -76,10 +79,13 @@ function openArOrQr() {
 function selectVariant(variant) {
   activeVariant = variant;
   viewer.src = modelUrl(variant);
-  // With no ios-src, model-viewer converts the loaded GLB to a temporary USDZ
-  // when iOS Quick Look opens. This matches the furniture configurator and
-  // avoids using the Blender-authored USDZ files for iPhone AR.
-  viewer.removeAttribute('ios-src');
+  // Quick Look receives the authored USDZ; Scene Viewer continues to receive
+  // the GLB supplied by src on Android.
+  if (isIosDevice && variant.usdz) {
+    viewer.setAttribute('ios-src', assetUrl(variant.usdz));
+  } else {
+    viewer.removeAttribute('ios-src');
+  }
   viewer.alt = `${activeRug.name}, ${variant.label}`;
   selectedLabel.textContent = variant.label;
   if (selectedImperial) selectedImperial.textContent = variant.imperial;
@@ -101,11 +107,6 @@ activeRug.sizes.forEach((variant) => {
   options.append(label);
 });
 
-// Quick Look uses the browser-rendered material. Scene Viewer downloads the
-// original GLB directly, so Android compatibility must be handled at export.
-if (isIosDevice) {
-  viewer.addEventListener('load', () => balanceRugMaterials(viewer));
-}
 selectVariant(initialVariant);
 launchButton.addEventListener('click', openArOrQr);
 modelArTrigger.addEventListener('click', openArOrQr);

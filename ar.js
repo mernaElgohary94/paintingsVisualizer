@@ -1,11 +1,12 @@
 import { findRug, slugFromLocation } from './rugs-data.js';
-import { balanceRugMaterials } from './rug-materials.js';
 
 const activeRug = findRug(slugFromLocation(window.location));
 const params = new URLSearchParams(window.location.search);
 const selected = activeRug.sizes.find((variant) => variant.id === params.get('size'))
   || activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
-const modelUrl = new URL(selected.glb, window.location.origin).href;
+const assetUrl = (path) => new URL(path, window.location.origin).href;
+const modelUrl = assetUrl(selected.glb);
+const usdzUrl = selected.usdz ? assetUrl(selected.usdz) : null;
 
 const eyebrow = document.querySelector('#ar-eyebrow');
 const title = document.querySelector('#ar-title');
@@ -32,12 +33,11 @@ const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const isAndroid = /Android/i.test(navigator.userAgent);
 
 if (isIos) {
-  // No ios-src: model-viewer creates a temporary USDZ from this GLB for Quick
-  // Look, avoiding the Blender-authored USDZ while retaining the selected size.
+  // Quick Look opens the authored USDZ, while the GLB remains the page preview.
   title.textContent = 'Ready for AR';
   status.textContent = `Tap below to view the ${selected.label} rug in your room.`;
-  arViewer.addEventListener('load', () => balanceRugMaterials(arViewer));
   arViewer.src = modelUrl;
+  if (usdzUrl) arViewer.setAttribute('ios-src', usdzUrl);
   arViewer.alt = `${activeRug.name}, ${selected.label}`;
   arViewer.hidden = false;
 } else if (isAndroid && !params.has('fallback')) {
