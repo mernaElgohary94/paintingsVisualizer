@@ -17,7 +17,7 @@ export const RUGS = [
         glb: './assets/models/sand-rug/rug-150x225.glb',
         usdz: './assets/models/sand-rug/rug-150x225.usdz',
       },
-      { id: '200x300', label: '200 × 300 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/sand-rug/Astronaut.glb', usdz: './assets/models/sand-rug/rug-200x300.usdz' },
+      { id: '200x300', label: '200 × 300 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/sand-rug/cubetest.glb', usdz: './assets/models/sand-rug/rug-200x300.usdz' },
       { id: '250x350', label: '250 × 350 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/sand-rug/rug-250x350.glb', usdz: './assets/models/sand-rug/rug-250x350.usdz' },
       { id: '300x400', label: '300 × 400 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/sand-rug/rug-300x400.glb', usdz: './assets/models/sand-rug/rug-300x400.usdz' },
       { id: '300x500', label: '300 × 500 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/sand-rug/rug-300x500.glb', usdz: './assets/models/sand-rug/rug-300x500.usdz'},
