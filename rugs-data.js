@@ -86,8 +86,8 @@ export const RUGS = [
     collection: 'Turkish Rugs Collection',
     description: 'A hand-knotted flower rug with a bold geometric border.',
     sizes: [
-      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/turkish-flower/rug-150x80.glb', usdz: './assets/models/turkish-flower/rug-150x80.usdz' },
-      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/turkish-flower/rug-160x230.glb', usdz: './assets/models/turkish-flower/rug-160x230.usdz' },
+      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/beige-orange/rug-150x80.glb', usdz: './assets/models/beige-orange/rug-150x80.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/beige-orange/rug-160x230.glb', usdz: './assets/models/beige-orange/rug-160x230.usdz' },
     
       
     ],
