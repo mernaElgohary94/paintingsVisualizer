@@ -95,6 +95,11 @@ function selectVariant(variant) {
 const urlSize = new URLSearchParams(window.location.search).get('size');
 const initialVariant = activeRug.sizes.find((variant) => variant.id === urlSize) || activeVariant;
 
+// Show model-viewer's built-in touch/drag hand once, then keep the preview clean.
+viewer.addEventListener('load', () => {
+  window.setTimeout(() => viewer.setAttribute('interaction-prompt', 'none'), 3000);
+}, { once: true });
+
 options.replaceChildren();
 activeRug.sizes.forEach((variant) => {
   const label = document.createElement('label');
