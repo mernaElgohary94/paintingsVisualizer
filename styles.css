@@ -94,6 +94,10 @@ model-viewer[ar-status="session-started"] > .ar-placement-guide.is-visible { dis
 }
 .launch-ar:hover { background: var(--burgundy-deep); box-shadow: 0 10px 24px rgba(108, 17, 20, .24); }
 .launch-ar:hover { transform: translateY(-1px); }
+.launch-ar:disabled,
+.launch-ar.is-loading { cursor: wait; opacity: .55; box-shadow: none; }
+.launch-ar:disabled:hover,
+.launch-ar.is-loading:hover { background: var(--burgundy); box-shadow: none; transform: none; }
 .launch-ar:focus-visible, .size-option:focus-within, .dialog-close:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
 .model-fallback { display: grid; place-items: center; height: 100%; color: var(--muted); }
 .viewer-note { position: absolute; z-index: 2; bottom: 9px; left: 28px; margin: 0; color: var(--muted); font-size: 12px; }

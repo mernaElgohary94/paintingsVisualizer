@@ -26,6 +26,35 @@ let activeVariant = activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
 
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 const isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+const AR_LAUNCH_TIMEOUT_MS = 15000;
+let arLaunchResetTimer;
+
+function arLaunchLabel() {
+  return `View ${activeVariant.label} in AR`;
+}
+
+function resetArLaunchButton() {
+  window.clearTimeout(arLaunchResetTimer);
+  launchButton.disabled = false;
+  launchButton.classList.remove('is-loading');
+  launchButton.removeAttribute('aria-busy');
+  launchButton.textContent = arLaunchLabel();
+}
+
+function setArLaunchLoading() {
+  if (launchButton.disabled) return false;
+
+  launchButton.disabled = true;
+  launchButton.classList.add('is-loading');
+  launchButton.setAttribute('aria-busy', 'true');
+  launchButton.textContent = 'Loading…';
+  arLaunchResetTimer = window.setTimeout(resetArLaunchButton, AR_LAUNCH_TIMEOUT_MS);
+  return true;
+}
+
+viewer.addEventListener('ar-status', ({ detail }) => {
+  if (detail.status === 'failed') resetArLaunchButton();
+});
 
 function productUrl(variant) {
   const url = new URL(window.location.href);
@@ -67,7 +96,13 @@ function openArOrQr() {
   if (isMobileDevice) {
     // model-viewer owns the supported Scene Viewer intent, including its
     // native fallback behavior on Android.
-    viewer.activateAR();
+    if (!setArLaunchLoading()) return;
+    try {
+      const activation = viewer.activateAR();
+      activation?.catch?.(resetArLaunchButton);
+    } catch {
+      resetArLaunchButton();
+    }
     return;
   }
 
@@ -91,7 +126,7 @@ function selectVariant(variant) {
   viewer.alt = `${activeRug.name}, ${variant.label}`;
   selectedLabel.textContent = variant.label;
   if (selectedImperial) selectedImperial.textContent = variant.imperial;
-  launchButton.textContent = `View ${variant.label} in AR`;
+  if (!launchButton.disabled) launchButton.textContent = arLaunchLabel();
   window.history.replaceState({}, '', productUrl(variant));
 }
 

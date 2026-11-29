@@ -1,4 +1,4 @@
-const DISPLAY_DURATION_MS = 3000;
+const DISPLAY_DURATION_MS = 5000;
 
 export function attachArPlacementGuide(viewer) {
   const guide = viewer.querySelector('.ar-placement-guide');

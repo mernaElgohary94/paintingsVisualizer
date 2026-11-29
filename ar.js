@@ -34,6 +34,31 @@ fallback.href = fallbackUrl.href;
 
 const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const isAndroid = /Android/i.test(navigator.userAgent);
+const AR_LAUNCH_TIMEOUT_MS = 15000;
+let arLaunchResetTimer;
+
+function resetAndroidArLaunchButton() {
+  window.clearTimeout(arLaunchResetTimer);
+  androidLaunch.disabled = false;
+  androidLaunch.classList.remove('is-loading');
+  androidLaunch.removeAttribute('aria-busy');
+  androidLaunch.textContent = 'Open in AR';
+}
+
+function setAndroidArLaunchLoading() {
+  if (androidLaunch.disabled) return false;
+
+  androidLaunch.disabled = true;
+  androidLaunch.classList.add('is-loading');
+  androidLaunch.setAttribute('aria-busy', 'true');
+  androidLaunch.textContent = 'Loading…';
+  arLaunchResetTimer = window.setTimeout(resetAndroidArLaunchButton, AR_LAUNCH_TIMEOUT_MS);
+  return true;
+}
+
+arViewer.addEventListener('ar-status', ({ detail }) => {
+  if (detail.status === 'failed') resetAndroidArLaunchButton();
+});
 
 if (isIos) {
   // Quick Look opens the authored USDZ, while the GLB remains the page preview.
@@ -54,7 +79,15 @@ if (isIos) {
   arViewer.alt = `${activeRug.name}, ${selected.label}`;
   arViewer.hidden = false;
   androidLaunch.hidden = false;
-  androidLaunch.addEventListener('click', () => arViewer.activateAR());
+  androidLaunch.addEventListener('click', () => {
+    if (!setAndroidArLaunchLoading()) return;
+    try {
+      const activation = arViewer.activateAR();
+      activation?.catch?.(resetAndroidArLaunchButton);
+    } catch {
+      resetAndroidArLaunchButton();
+    }
+  });
 } else if (isAndroid) {
   // Keep a usable in-browser 3D preview if Google Scene Viewer is unavailable.
   title.textContent = '3D preview';
