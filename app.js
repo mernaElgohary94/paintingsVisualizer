@@ -1,3 +1,4 @@
+import { attachArPlacementGuide } from './ar-placement-guide.js';
 import { findRug, slugFromLocation } from './rugs-data.js';
 
 const activeRug = findRug(slugFromLocation(window.location));
@@ -13,6 +14,8 @@ const qrSize = document.querySelector('#qr-size');
 const productName = document.querySelector('#product-name');
 const productCollection = document.querySelector('#product-collection');
 const productDescription = document.querySelector('#product-description');
+
+attachArPlacementGuide(viewer);
 
 document.title = `${activeRug.name} — Boccara Rugs`;
 productName.textContent = activeRug.name;

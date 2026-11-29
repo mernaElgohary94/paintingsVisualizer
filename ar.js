@@ -1,3 +1,4 @@
+import { attachArPlacementGuide } from './ar-placement-guide.js';
 import { findRug, slugFromLocation } from './rugs-data.js';
 
 const activeRug = findRug(slugFromLocation(window.location));
@@ -14,6 +15,8 @@ const status = document.querySelector('#ar-status');
 const fallback = document.querySelector('#ar-fallback');
 const arViewer = document.querySelector('#ar-rug-viewer');
 const androidLaunch = document.querySelector('#android-ar-launch');
+
+attachArPlacementGuide(arViewer);
 
 eyebrow.textContent = activeRug.name;
 document.title = `Opening ${activeRug.name} in AR`;

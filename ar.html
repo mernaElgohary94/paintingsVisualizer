@@ -30,6 +30,18 @@
         environment-image="neutral"
         tone-mapping="neutral"
         alt="The selected rug in AR">
+        <div class="ar-placement-guide" role="status" aria-live="polite">
+          <div class="ar-placement-motion" aria-hidden="true">
+            <span class="ar-placement-arrow">‹</span>
+            <svg class="ar-placement-phone" viewBox="0 0 48 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="2" width="38" height="78" rx="8" stroke="currentColor" stroke-width="4"/>
+              <path d="M18 10H30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="24" cy="70" r="3" fill="currentColor"/>
+            </svg>
+            <span class="ar-placement-arrow">›</span>
+          </div>
+          <span class="ar-placement-copy">Move your phone slowly to find the floor</span>
+        </div>
       </model-viewer>
       <button id="android-ar-launch" class="launch-ar" type="button" hidden>Open in AR</button>
       <a id="ar-fallback" class="launch-ar" href="/index.html">Return to product preview</a>
