@@ -88,8 +88,8 @@ export const RUGS = [
     sizes: [
       { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/beige-orange/rug-150x80.glb', usdz: './assets/models/beige-orange/rug-150x80.usdz' },
       { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/beige-orange/rug-160x230.glb', usdz: './assets/models/beige-orange/rug-160x230.usdz' },
-    
-      
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/beige-orange/rug-200x290.glb', usdz: './assets/models/beige-orange/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/beige-orange/rug-240x340.glb', usdz: './assets/models/beige-orange/rug-240x340.usdz' },
     ],
   },
 ];
