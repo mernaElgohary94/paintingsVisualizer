@@ -7,7 +7,6 @@ const options = document.querySelector('#size-options');
 const selectedLabel = document.querySelector('#selected-size-label');
 const selectedImperial = document.querySelector('#selected-size-imperial');
 const launchButton = document.querySelector('#launch-ar');
-const modelArTrigger = document.querySelector('#model-ar-trigger');
 const qrDialog = document.querySelector('#qr-dialog');
 const qrImage = document.querySelector('#qr-image');
 const qrSize = document.querySelector('#qr-size');
@@ -109,5 +108,4 @@ activeRug.sizes.forEach((variant) => {
 
 selectVariant(initialVariant);
 launchButton.addEventListener('click', openArOrQr);
-modelArTrigger.addEventListener('click', openArOrQr);
 qrDialog.querySelector('.dialog-close').addEventListener('click', () => qrDialog.close());
