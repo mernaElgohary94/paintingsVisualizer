@@ -98,7 +98,7 @@ model-viewer[ar-status="session-started"] > .ar-placement-guide.is-visible { dis
 .launch-ar.is-loading { cursor: wait; opacity: .55; box-shadow: none; }
 .launch-ar:disabled:hover,
 .launch-ar.is-loading:hover { background: var(--burgundy); box-shadow: none; transform: none; }
-.launch-ar:focus-visible, .size-option:focus-within, .dialog-close:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+.launch-ar:focus-visible, .size-option:focus-within, .color-option:focus-within, .dialog-close:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
 .model-fallback { display: grid; place-items: center; height: 100%; color: var(--muted); }
 .viewer-note { position: absolute; z-index: 2; bottom: 9px; left: 28px; margin: 0; color: var(--muted); font-size: 12px; }
 .details-panel { max-width: 540px; align-self: center; padding: clamp(40px, 8vw, 110px) clamp(28px, 6vw, 88px); }
@@ -110,6 +110,13 @@ h1 { margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 600; letter-spac
 .selected-size strong { font-size: 23px; font-variant-numeric: tabular-nums; }
 fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
 legend { margin-bottom: 12px; font-weight: 700; }
+.colors { margin-bottom: 28px; }
+.color-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 8px; }
+.color-option { display: flex; min-height: 54px; align-items: center; gap: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .72); padding: 9px 11px; cursor: pointer; font-size: 12px; font-weight: 700; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+.color-option:hover { border-color: #bd807f; }
+.color-option:has(input:checked) { border-color: var(--burgundy); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--burgundy); }
+.color-option input { position: absolute; opacity: 0; }
+.color-swatch { width: 27px; height: 27px; flex: 0 0 auto; border: 1px solid rgba(17, 16, 15, .18); border-radius: 50%; background: var(--swatch); }
 .size-options { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .size-option { display: grid; min-height: 58px; place-items: center; border: 1px solid var(--line); background: rgba(255, 255, 255, .72); padding: 8px; cursor: pointer; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
 .size-option:hover { border-color: #bd807f; }

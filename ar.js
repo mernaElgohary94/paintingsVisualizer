@@ -3,8 +3,11 @@ import { findRug, slugFromLocation } from './rugs-data.js';
 
 const activeRug = findRug(slugFromLocation(window.location));
 const params = new URLSearchParams(window.location.search);
-const selected = activeRug.sizes.find((variant) => variant.id === params.get('size'))
-  || activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
+const colorways = Array.isArray(activeRug.colors) ? activeRug.colors : [];
+const selectedColor = colorways.find((color) => color.id === params.get('color')) || colorways[0] || null;
+const availableSizes = selectedColor ? selectedColor.sizes : activeRug.sizes;
+const selected = availableSizes.find((variant) => variant.id === params.get('size'))
+  || availableSizes[Math.min(1, availableSizes.length - 1)];
 const assetUrl = (path) => new URL(path, window.location.origin).href;
 const modelUrl = assetUrl(selected.glb);
 const usdzUrl = selected.usdz ? assetUrl(selected.usdz) : null;
@@ -29,6 +32,11 @@ if (/\/rugs\//.test(fallbackUrl.pathname)) {
   fallbackUrl.searchParams.set('rug', activeRug.slug);
 }
 fallbackUrl.searchParams.set('size', selected.id);
+if (selectedColor) {
+  fallbackUrl.searchParams.set('color', selectedColor.id);
+} else {
+  fallbackUrl.searchParams.delete('color');
+}
 fallbackUrl.searchParams.delete('fallback');
 fallback.href = fallbackUrl.href;
 

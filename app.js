@@ -5,6 +5,8 @@ const activeRug = findRug(slugFromLocation(window.location));
 
 const viewer = document.querySelector('#rug-viewer');
 const options = document.querySelector('#size-options');
+const colorPicker = document.querySelector('#color-picker');
+const colorOptions = document.querySelector('#color-options');
 const selectedLabel = document.querySelector('#selected-size-label');
 const selectedImperial = document.querySelector('#selected-size-imperial');
 const launchButton = document.querySelector('#launch-ar');
@@ -22,7 +24,15 @@ productName.textContent = activeRug.name;
 productCollection.textContent = activeRug.collection;
 productDescription.textContent = activeRug.description;
 
-let activeVariant = activeRug.sizes[Math.min(1, activeRug.sizes.length - 1)];
+const colorways = Array.isArray(activeRug.colors) ? activeRug.colors : [];
+const requestedColorId = new URLSearchParams(window.location.search).get('color');
+let activeColor = colorways.find((color) => color.id === requestedColorId) || colorways[0] || null;
+
+function availableSizes() {
+  return activeColor ? activeColor.sizes : activeRug.sizes;
+}
+
+let activeVariant = availableSizes()[Math.min(1, availableSizes().length - 1)];
 
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 const isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -65,6 +75,11 @@ function productUrl(variant) {
     url.pathname = url.pathname.replace(/[^/]*$/, 'index.html');
     url.searchParams.set('rug', activeRug.slug);
   }
+  if (activeColor) {
+    url.searchParams.set('color', activeColor.id);
+  } else {
+    url.searchParams.delete('color');
+  }
   url.searchParams.set('size', variant.id);
   return url.href;
 }
@@ -76,6 +91,11 @@ function directArUrl(variant) {
   } else {
     url.pathname = url.pathname.replace(/[^/]*$/, 'ar.html');
     url.searchParams.set('rug', activeRug.slug);
+  }
+  if (activeColor) {
+    url.searchParams.set('color', activeColor.id);
+  } else {
+    url.searchParams.delete('color');
   }
   url.searchParams.set('size', variant.id);
   return url.href;
@@ -131,24 +151,70 @@ function selectVariant(variant) {
 }
 
 const urlSize = new URLSearchParams(window.location.search).get('size');
-const initialVariant = activeRug.sizes.find((variant) => variant.id === urlSize) || activeVariant;
+const initialVariant = availableSizes().find((variant) => variant.id === urlSize) || activeVariant;
+activeVariant = initialVariant;
 
 // Show model-viewer's built-in touch/drag hand once, then keep the preview clean.
 viewer.addEventListener('load', () => {
   window.setTimeout(() => viewer.setAttribute('interaction-prompt', 'none'), 3000);
 }, { once: true });
 
-options.replaceChildren();
-activeRug.sizes.forEach((variant) => {
-  const label = document.createElement('label');
-  label.className = 'size-option';
-  label.innerHTML = `
-    <input type="radio" name="rug-size" value="${variant.id}" ${variant.id === initialVariant.id ? 'checked' : ''}>
-    <span>${variant.label}</span>`;
-  label.querySelector('input').addEventListener('change', () => selectVariant(variant));
-  options.append(label);
-});
+function renderColorOptions() {
+  if (!activeColor) {
+    colorPicker.hidden = true;
+    return;
+  }
 
+  colorPicker.hidden = false;
+  colorOptions.replaceChildren();
+  colorways.forEach((color) => {
+    const label = document.createElement('label');
+    label.className = 'color-option';
+
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'rug-color';
+    input.value = color.id;
+    input.checked = color.id === activeColor.id;
+    input.addEventListener('change', () => selectColor(color));
+
+    const swatch = document.createElement('span');
+    swatch.className = 'color-swatch';
+    swatch.style.setProperty('--swatch', color.swatch);
+    swatch.setAttribute('aria-hidden', 'true');
+
+    const text = document.createElement('span');
+    text.textContent = color.label;
+    label.append(input, swatch, text);
+    colorOptions.append(label);
+  });
+}
+
+function renderSizeOptions() {
+  options.replaceChildren();
+  availableSizes().forEach((variant) => {
+    const label = document.createElement('label');
+    label.className = 'size-option';
+    label.innerHTML = `
+      <input type="radio" name="rug-size" value="${variant.id}" ${variant.id === activeVariant.id ? 'checked' : ''}>
+      <span>${variant.label}</span>`;
+    label.querySelector('input').addEventListener('change', () => selectVariant(variant));
+    options.append(label);
+  });
+}
+
+function selectColor(color) {
+  const currentSizeId = activeVariant?.id;
+  activeColor = color;
+  activeVariant = availableSizes().find((variant) => variant.id === currentSizeId)
+    || availableSizes()[Math.min(1, availableSizes().length - 1)];
+  renderColorOptions();
+  renderSizeOptions();
+  selectVariant(activeVariant);
+}
+
+renderColorOptions();
+renderSizeOptions();
 selectVariant(initialVariant);
 launchButton.addEventListener('click', openArOrQr);
 qrDialog.querySelector('.dialog-close').addEventListener('click', () => qrDialog.close());
