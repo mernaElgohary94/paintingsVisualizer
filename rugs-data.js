@@ -121,6 +121,133 @@ export const RUGS = [
     ],
   },
 
+  {
+    slug: 'rug4-rug',
+    name: 'Rug 4 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug4/rug-150x80.glb', usdz: './assets/models/rug4/rug-150x80.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug4/rug-160x230.glb', usdz: './assets/models/rug4/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug4/rug-200x290.glb', usdz: './assets/models/rug4/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug4/rug-240x340.glb', usdz: './assets/models/rug4/rug-240x340.usdz' },
+    ],
+  },
+  {
+    slug: 'rug5-rug',
+    name: 'Rug 5 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug5/rug-150x80.glb', usdz: './assets/models/rug5/rug-150x80.usdz' },
+      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug5/rug-120x180.glb', usdz: './assets/models/rug5/rug-120x180.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug5/rug-160x230.glb', usdz: './assets/models/rug5/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug5/rug-200x290.glb', usdz: './assets/models/rug5/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug5/rug-240x340.glb', usdz: './assets/models/rug5/rug-240x340.usdz' },
+    ],
+  },
+  {
+    slug: 'rug6-rug',
+    name: 'Rug 6 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug6/rug-150x80.glb', usdz: './assets/models/rug6/rug-150x80.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug6/rug-160x230.glb', usdz: './assets/models/rug6/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug6/rug-200x290.glb', usdz: './assets/models/rug6/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug6/rug-240x340.glb', usdz: './assets/models/rug6/rug-240x340.usdz' },
+    ],
+  },
+  {
+    slug: 'rug7-rug',
+    name: 'Rug 7 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug7/rug-150x80.glb', usdz: './assets/models/rug7/rug-150x80.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug7/rug-160x230.glb', usdz: './assets/models/rug7/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug7/rug-200x290.glb', usdz: './assets/models/rug7/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug7/rug-240x340.glb', usdz: './assets/models/rug7/rug-240x340.usdz' },
+    ],
+  },
+   {
+    slug: 'rug8-rug',
+    name: 'Rug 8 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug8/rug-150x80.glb', usdz: './assets/models/rug8/rug-150x80.usdz' },
+      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug8/rug-120x180.glb', usdz: './assets/models/rug8/rug-120x180.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug8/rug-160x230.glb', usdz: './assets/models/rug8/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug8/rug-200x290.glb', usdz: './assets/models/rug8/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug8/rug-240x340.glb', usdz: './assets/models/rug8/rug-240x340.usdz' },
+    ],
+  },
+  {
+    slug: 'rug9-rug',
+    name: 'Rug 9 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug9/rug-150x80.glb', usdz: './assets/models/rug9/rug-150x80.usdz' },
+      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9/rug-120x180.glb', usdz: './assets/models/rug9/rug-120x180.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9/rug-160x230.glb', usdz: './assets/models/rug9/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug9/rug-200x290.glb', usdz: './assets/models/rug9/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug9/rug-240x340.glb', usdz: './assets/models/rug9/rug-240x340.usdz' },
+    ],
+  },
+  {
+    slug: 'rug10-rug',
+    name: 'Rug 10 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug10/rug-150x80.glb', usdz: './assets/models/rug10/rug-150x80.usdz' },
+      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug10/rug-120x180.glb', usdz: './assets/models/rug10/rug-120x180.usdz' },
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug10/rug-160x230.glb', usdz: './assets/models/rug10/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug10/rug-200x290.glb', usdz: './assets/models/rug10/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug10/rug-240x340.glb', usdz: './assets/models/rug10/rug-240x340.usdz' },
+      { id: '300x400', label: '300 × 400 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug10/rug-300x400.glb', usdz: './assets/models/rug10/rug-300x400.usdz' },
+    ],
+  },
+   {
+    slug: 'rug11-rug',
+    name: 'Rug 11 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug11/rug-160x230.glb', usdz: './assets/models/rug11/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug11/rug-200x290.glb', usdz: './assets/models/rug11/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug11/rug-240x340.glb', usdz: './assets/models/rug11/rug-240x340.usdz' },
+      { id: '300x400', label: '300 × 400 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug11/rug-300x400.glb', usdz: './assets/models/rug11/rug-300x400.usdz' },
+    ],
+  },
+  {
+    slug: 'rug12-rug',
+    name: 'Rug 12 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug12/rug-160x230.glb', usdz: './assets/models/rug12/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug12/rug-200x290.glb', usdz: './assets/models/rug12/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug12/rug-240x340.glb', usdz: './assets/models/rug12/rug-240x340.usdz' },
+      { id: '400x500', label: '400 × 500 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug12/rug-400x500.glb', usdz: './assets/models/rug12/rug-400x500.usdz' },
+    ],
+  },
+
+   {
+    slug: 'rug13-rug',
+    name: 'Rug 13 Rug',
+    collection: 'New Collection',
+    description: 'A hand-knotted flower rug with a bold geometric border.',
+    sizes: [
+      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug13/rug-160x230.glb', usdz: './assets/models/rug13/rug-160x230.usdz' },
+      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug13/rug-200x290.glb', usdz: './assets/models/rug13/rug-200x290.usdz' },
+      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug13/rug-240x340.glb', usdz: './assets/models/rug13/rug-240x340.usdz' },
+      { id: '300x400', label: '300 × 400 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug13/rug-300x400.glb', usdz: './assets/models/rug13/rug-300x400.usdz' },
+      { id: '400x500', label: '400 × 500 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug13/rug-400x500.glb', usdz: './assets/models/rug13/rug-400x500.usdz' },
+    ],
+  },
   // Test product only: demonstrates optional color choices without changing
   // any of the catalog entries above. It reuses the existing colorway assets.
   {
