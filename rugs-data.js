@@ -121,18 +121,7 @@ export const RUGS = [
     ],
   },
 
-  {
-    slug: 'rug4-rug',
-    name: 'Rug 4 Rug',
-    collection: 'New Collection',
-    description: 'A hand-knotted flower rug with a bold geometric border.',
-    sizes: [
-      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug4/rug-150x80.glb', usdz: './assets/models/rug4/rug-150x80.usdz' },
-      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug4/rug-160x230.glb', usdz: './assets/models/rug4/rug-160x230.usdz' },
-      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug4/rug-200x290.glb', usdz: './assets/models/rug4/rug-200x290.usdz' },
-      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug4/rug-240x340.glb', usdz: './assets/models/rug4/rug-240x340.usdz' },
-    ],
-  },
+ 
   {
     slug: 'rug5-rug',
     name: 'Rug 5 Rug',
@@ -196,20 +185,7 @@ export const RUGS = [
       { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug9/rug-240x340.glb', usdz: './assets/models/rug9/rug-240x340.usdz' },
     ],
   },
-  {
-    slug: 'rug10-rug',
-    name: 'Rug 10 Rug',
-    collection: 'New Collection',
-    description: 'A hand-knotted flower rug with a bold geometric border.',
-    sizes: [
-      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug10/rug-150x80.glb', usdz: './assets/models/rug10/rug-150x80.usdz' },
-      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug10/rug-120x180.glb', usdz: './assets/models/rug10/rug-120x180.usdz' },
-      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug10/rug-160x230.glb', usdz: './assets/models/rug10/rug-160x230.usdz' },
-      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug10/rug-200x290.glb', usdz: './assets/models/rug10/rug-200x290.usdz' },
-      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug10/rug-240x340.glb', usdz: './assets/models/rug10/rug-240x340.usdz' },
-      { id: '300x400', label: '300 × 400 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug10/rug-300x400.glb', usdz: './assets/models/rug10/rug-300x400.usdz' },
-    ],
-  },
+  
    {
     slug: 'rug11-rug',
     name: 'Rug 11 Rug',
@@ -253,40 +229,32 @@ export const RUGS = [
   {
     slug: 'colorway-test-rug',
     name: 'Colorway Test Rug',
-    collection: 'Test Collection',
+    collection: 'New Collection',
     description: 'Test the color selector before grouping any live rug products.',
     colors: [
-      {
-        id: 'beige-orange',
-        label: 'Beige & Orange',
-        swatch: 'linear-gradient(135deg, #d9bd96 0 50%, #bd673d 50% 100%)',
+       {
+        id: 'rug4',
+        label: 'Grey',
+        swatch: 'linear-gradient(135deg, #737271 0 50%, #ecebeb 50% 100%)',
         sizes: [
-          { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/beige-orange/rug-150x80.glb', usdz: './assets/models/beige-orange/rug-150x80.usdz' },
-          { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/beige-orange/rug-160x230.glb', usdz: './assets/models/beige-orange/rug-160x230.usdz' },
-          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/beige-orange/rug-200x290.glb', usdz: './assets/models/beige-orange/rug-200x290.usdz' },
-          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/beige-orange/rug-240x340.glb', usdz: './assets/models/beige-orange/rug-240x340.usdz' },
+          { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug4/rug-150x80.glb', usdz: './assets/models/rug4/rug-150x80.usdz' },
+          { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug4/rug-160x230.glb', usdz: './assets/models/rug4/rug-160x230.usdz' },
+          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug4/rug-200x290.glb', usdz: './assets/models/rug4/rug-200x290.usdz' },
+          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug4/rug-240x340.glb', usdz: './assets/models/rug4/rug-240x340.usdz' },
         ],
       },
+      
       {
-        id: 'grey-white',
-        label: 'Grey & White',
-        swatch: 'linear-gradient(135deg, #77736f 0 50%, #f5f1ea 50% 100%)',
-        sizes: [
-          { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/grey-white/rug-150x80.glb', usdz: './assets/models/grey-white/rug-150x80.usdz' },
-          { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/grey-white/rug-160x230.glb', usdz: './assets/models/grey-white/rug-160x230.usdz' },
-          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/grey-white/rug-200x290.glb', usdz: './assets/models/grey-white/rug-200x290.usdz' },
-          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/grey-white/rug-240x340.glb', usdz: './assets/models/grey-white/rug-240x340.usdz' },
-        ],
-      },
-      {
-        id: 'beige-white',
+        id: 'rug10',
         label: 'Beige & White',
         swatch: 'linear-gradient(135deg, #d8c4a5 0 50%, #f8f4ec 50% 100%)',
         sizes: [
-          { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/beige-white/rug-150x80.glb', usdz: './assets/models/beige-white/rug-150x80.usdz' },
-          { id: '160x230', label: '160 × 230 cm', imperial: "5' 3\" × 7' 7\"", glb: './assets/models/beige-white/rug-160x230.glb', usdz: './assets/models/beige-white/rug-160x230.usdz' },
-          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/beige-white/rug-200x290.glb', usdz: './assets/models/beige-white/rug-200x290.usdz' },
-          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/beige-white/rug-240x340.glb', usdz: './assets/models/beige-white/rug-240x340.usdz' },
+          { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug10/rug-150x80.glb', usdz: './assets/models/rug10/rug-150x80.usdz' },
+          { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug10/rug-120x180.glb', usdz: './assets/models/rug10/rug-120x180.usdz' },
+          { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug10/rug-160x230.glb', usdz: './assets/models/rug10/rug-160x230.usdz' },
+          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug10/rug-200x290.glb', usdz: './assets/models/rug10/rug-200x290.usdz' },
+          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug10/rug-240x340.glb', usdz: './assets/models/rug10/rug-240x340.usdz' },
+          { id: '300x400', label: '300 × 400 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug10/rug-300x400.glb', usdz: './assets/models/rug10/rug-300x400.usdz' },
         ],
       },
     ],
