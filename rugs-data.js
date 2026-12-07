@@ -260,6 +260,37 @@ export const RUGS = [
     ],
   },
 
+  {
+    slug: 'colorway-test2-rug',
+    name: 'Colorway Test Rug',
+    collection: 'New Collection',
+    description: 'Test the color selector before grouping any live rug products.',
+    colors: [
+       {
+        id: 'rug2',
+        label: 'Grey',
+        swatch: 'linear-gradient(135deg, #f5dfca 0 50%, #ecebeb 50% 100%)',
+        sizes: [
+          { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug2/rug-150x80.glb', usdz: './assets/models/rug2/rug-150x80.usdz' },
+          { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug2/rug-160x230.glb', usdz: './assets/models/rug2/rug-160x230.usdz' },
+          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug2/rug-200x290.glb', usdz: './assets/models/rug2/rug-200x290.usdz' },
+          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug2/rug-240x340.glb', usdz: './assets/models/rug2/rug-240x340.usdz' },
+        ],
+      },
+      
+      {
+        id: 'rug22',
+        label: 'Grey & White',
+        swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        sizes: [
+        { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/grey-white/rug-150x80.glb', usdz: './assets/models/grey-white/rug-150x80.usdz' },
+        { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/grey-white/rug-160x230.glb', usdz: './assets/models/grey-white/rug-160x230.usdz' },
+        { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/grey-white/rug-200x290.glb', usdz: './assets/models/grey-white/rug-200x290.usdz' },
+        { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/grey-white/rug-240x340.glb', usdz: './assets/models/grey-white/rug-240x340.usdz' },
+      ],
+      },
+    ],
+  },
 ];
 
 export function findRug(slug) {
