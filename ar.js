@@ -17,7 +17,7 @@ const title = document.querySelector('#ar-title');
 const status = document.querySelector('#ar-status');
 const fallback = document.querySelector('#ar-fallback');
 const arViewer = document.querySelector('#ar-rug-viewer');
-const androidLaunch = document.querySelector('#android-ar-launch');
+const arLaunch = document.querySelector('#ar-launch');
 
 attachArPlacementGuide(arViewer);
 
@@ -44,34 +44,64 @@ const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const isAndroid = /Android/i.test(navigator.userAgent);
 const AR_LAUNCH_TIMEOUT_MS = 15000;
 let arLaunchResetTimer;
+let isArLaunching = false;
 
-function resetAndroidArLaunchButton() {
+function resetArLaunchButton() {
   window.clearTimeout(arLaunchResetTimer);
-  androidLaunch.disabled = false;
-  androidLaunch.classList.remove('is-loading');
-  androidLaunch.removeAttribute('aria-busy');
-  androidLaunch.textContent = 'Open in AR';
+  isArLaunching = false;
+  arLaunch.disabled = false;
+  arLaunch.classList.remove('is-loading');
+  arLaunch.removeAttribute('aria-busy');
+  arLaunch.textContent = 'View in AR';
 }
 
-function setAndroidArLaunchLoading() {
-  if (androidLaunch.disabled) return false;
+function setArLaunchLoading() {
+  if (isArLaunching || arLaunch.disabled) return false;
 
-  androidLaunch.disabled = true;
-  androidLaunch.classList.add('is-loading');
-  androidLaunch.setAttribute('aria-busy', 'true');
-  androidLaunch.textContent = 'Loading…';
-  arLaunchResetTimer = window.setTimeout(resetAndroidArLaunchButton, AR_LAUNCH_TIMEOUT_MS);
+  isArLaunching = true;
+  arLaunch.disabled = true;
+  arLaunch.classList.add('is-loading');
+  arLaunch.setAttribute('aria-busy', 'true');
+  arLaunch.textContent = 'Loading…';
+  arLaunchResetTimer = window.setTimeout(resetArLaunchButton, AR_LAUNCH_TIMEOUT_MS);
   return true;
 }
 
 arViewer.addEventListener('ar-status', ({ detail }) => {
-  if (detail.status === 'failed') resetAndroidArLaunchButton();
+  if (detail.status === 'failed' && isArLaunching) resetArLaunchButton();
 });
+
+function prepareArButton() {
+  arLaunch.hidden = false;
+  arLaunch.disabled = true;
+  arLaunch.classList.add('is-loading');
+  arLaunch.setAttribute('aria-busy', 'true');
+  arLaunch.textContent = 'Loading…';
+
+  arViewer.addEventListener('load', resetArLaunchButton, { once: true });
+  arViewer.addEventListener('error', () => {
+    arLaunch.disabled = true;
+    arLaunch.classList.remove('is-loading');
+    arLaunch.removeAttribute('aria-busy');
+    arLaunch.textContent = 'Model unavailable';
+    status.textContent = 'This rug could not be loaded. Please return to the product preview and try again.';
+  }, { once: true });
+  arLaunch.addEventListener('click', () => {
+    if (!setArLaunchLoading()) return;
+    try {
+      const activation = arViewer.activateAR();
+      activation?.catch?.(resetArLaunchButton);
+    } catch {
+      resetArLaunchButton();
+    }
+  });
+}
 
 if (isIos) {
   // Quick Look opens the authored USDZ, while the GLB remains the page preview.
   title.textContent = 'Ready for AR';
   status.textContent = `Tap below to view the ${selected.label} rug in your room.`;
+  prepareArButton();
   arViewer.src = modelUrl;
   if (usdzUrl) arViewer.setAttribute('ios-src', usdzUrl);
   arViewer.alt = `${activeRug.name}, ${selected.label}`;
@@ -83,19 +113,10 @@ if (isIos) {
   status.textContent = `Tap below to open the ${selected.label} rug in Google Scene Viewer.`;
   // Retain the normal inline 3D preview while the user decides whether to
   // launch the native AR viewer.
+  prepareArButton();
   arViewer.src = modelUrl;
   arViewer.alt = `${activeRug.name}, ${selected.label}`;
   arViewer.hidden = false;
-  androidLaunch.hidden = false;
-  androidLaunch.addEventListener('click', () => {
-    if (!setAndroidArLaunchLoading()) return;
-    try {
-      const activation = arViewer.activateAR();
-      activation?.catch?.(resetAndroidArLaunchButton);
-    } catch {
-      resetAndroidArLaunchButton();
-    }
-  });
 } else if (isAndroid) {
   // Keep a usable in-browser 3D preview if Google Scene Viewer is unavailable.
   title.textContent = '3D preview';
