@@ -82,13 +82,13 @@ export const RUGS = [
   },
 
 
-  //***********NEW COLLECTION  */
+  //***********NEW COLLECTION  ***************************************//
   
   {
-    slug: 'colorway-test1-rug',
-    name: 'Colorway Test Rug',
+    slug: 'ornate-medallion-rug',
+    name: 'Ornate Medallion Rug',
     collection: 'New Collection',
-    description: 'Test the color selector before grouping any live rug products.',
+    description: 'Turkish silk rug that offers a luxurious softness, subtle sheen, and richly detailed design that brings warmth and sophistication to your home.',
     colors: [
        {
         id: 'rug1',
@@ -122,10 +122,10 @@ export const RUGS = [
   // Test product only: demonstrates optional color choices without changing
   // any of the catalog entries above. It reuses the existing colorway assets.
   {
-    slug: 'colorway-test-rug',
-    name: 'Colorway Test Rug',
+    slug: 'geometric-vintage-rug',
+    name: 'Geometric Vintage Rug',
     collection: 'New Collection',
-    description: 'Test the color selector before grouping any live rug products.',
+    description: 'Turkish silk rug that offers a luxurious softness, subtle sheen, and richly detailed design that brings warmth and sophistication to your home.',
     colors: [
        {
         id: 'rug4',
@@ -158,10 +158,10 @@ export const RUGS = [
   },
 
   {
-    slug: 'colorway-test2-rug',
-    name: 'Colorway Test Rug',
+    slug: 'mist-distressed-rug',
+    name: 'Mist Distressed Rug',
     collection: 'New Collection',
-    description: 'Test the color selector before grouping any live rug products.',
+    description: 'Turkish silk rug that offers a luxurious softness, subtle sheen, and richly detailed design that brings warmth and sophistication to your home.',
     colors: [
        {
         id: 'rug2',
@@ -192,10 +192,10 @@ export const RUGS = [
   },
 
   {
-    slug: 'colorway-t4-rug',
-    name: 'Colorway Test Rug',
+    slug: 'desert-veil-textured-rug',
+    name: 'Desert Veil Textured Rug',
     collection: 'New Collection',
-    description: 'Test the color selector before grouping any live rug products.',
+    description: 'Turkish silk rug that offers a luxurious softness, subtle sheen, and richly detailed design that brings warmth and sophistication to your home.',
     colors: [
        {
         id: 'rug3',
@@ -227,10 +227,10 @@ export const RUGS = [
     ],
   },
   {
-    slug: 'colorway-t5-rug',
-    name: 'Colorway Test Rug',
+    slug: 'garden-vintage-rug',
+    name: 'Garden Vintage Rug',
     collection: 'New Collection',
-    description: 'Test the color selector before grouping any live rug products.',
+    description: 'Turkish silk rug that offers a luxurious softness, subtle sheen, and richly detailed design that brings warmth and sophistication to your home.',
     colors: [
        {
         id: 'rug5',
@@ -262,10 +262,10 @@ export const RUGS = [
     ],
   },
   {
-    slug: 'colorway-t6-rug',
-    name: 'Colorway Test Rug',
+    slug: 'mist-abstract-rug',
+    name: 'Mist Abstract Rug',
     collection: 'New Collection',
-    description: 'Test the color selector before grouping any live rug products.',
+    description: 'Turkish silk rug that offers a luxurious softness, subtle sheen, and richly detailed design that brings warmth and sophistication to your home.',
     colors: [
        {
         id: 'rug7',
@@ -308,10 +308,10 @@ export const RUGS = [
     ],
   },
   {
-    slug: 'colorway-t7-rug',
-    name: 'Colorway Test Rug',
+    slug: 'lattice-vintage-rug',
+    name: 'Lattice Vintage Rug',
     collection: 'New Collection',
-    description: 'Test the color selector before grouping any live rug products.',
+    description: 'Turkish silk rug that offers a luxurious softness, subtle sheen, and richly detailed design that brings warmth and sophistication to your home.',
     colors: [
        {
         id: 'rug9',
@@ -343,10 +343,10 @@ export const RUGS = [
     ],
   },
   {
-    slug: 'colorway-t8-rug',
-    name: 'Colorway Test Rug',
+    slug: 'vintage-medallion-rug',
+    name: 'Vintage Medallion Rug',
     collection: 'New Collection',
-    description: 'Test the color selector before grouping any live rug products.',
+    description: 'Turkish silk rug that offers a luxurious softness, subtle sheen, and richly detailed design that brings warmth and sophistication to your home.',
     colors: [
        {
         id: 'rug12',
@@ -363,7 +363,7 @@ export const RUGS = [
       
       {
         id: 'rug12G',
-        label: 'Grey',
+        label: 'Olive',
         swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
         thumbnail: './assets/thumbnails/colorways/rug12-2.webp',
         sizes: [
