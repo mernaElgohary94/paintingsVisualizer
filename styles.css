@@ -101,7 +101,7 @@ legend { margin-bottom: 12px; font-weight: 700; }
 .color-option:hover { border-color: #bd807f; }
 .color-option:has(input:checked) { border-color: var(--burgundy); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--burgundy); }
 .color-option input { position: absolute; opacity: 0; }
-.color-thumbnail { width: 48px; height: 62px; flex: 0 0 auto; border: 1px solid rgba(17, 16, 15, .16); border-radius: 3px; background: var(--ivory); object-fit: contain; }
+.color-thumbnail { width: 54px; height: 54px; flex: 0 0 auto; border: 1px solid rgba(17, 16, 15, .16); border-radius: 50%; background: var(--ivory); object-fit: cover; }
 .size-options { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .size-option { display: grid; min-height: 58px; place-items: center; border: 1px solid var(--line); background: rgba(255, 255, 255, .72); padding: 8px; cursor: pointer; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
 .size-option:hover { border-color: #bd807f; }

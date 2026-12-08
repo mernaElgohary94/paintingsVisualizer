@@ -113,8 +113,7 @@ function modelUrl(variant) {
 }
 
 function colorThumbnailUrl(color) {
-  const defaultThumbnail = `./assets/thumbnails/colorways/${activeRug.slug}-${color.id}.jpg`;
-  return assetUrl(color.thumbnail || defaultThumbnail);
+  return assetUrl(color.thumbnail);
 }
 
 function openArOrQr() {
@@ -187,8 +186,8 @@ function renderColorOptions() {
     thumbnail.className = 'color-thumbnail';
     thumbnail.src = colorThumbnailUrl(color);
     thumbnail.alt = '';
-    thumbnail.width = 48;
-    thumbnail.height = 62;
+    thumbnail.width = 54;
+    thumbnail.height = 54;
     thumbnail.loading = 'lazy';
 
     const text = document.createElement('span');

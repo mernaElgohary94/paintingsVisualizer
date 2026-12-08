@@ -80,8 +80,11 @@ export const RUGS = [
       
     ],
   },
+
+
+  //***********NEW COLLECTION  */
   {
-    slug: 'beige-orange-rug',
+    slug: 'beige-orange-rug',  //**rug 1 */
     name: 'Beige Orange Rug',
     collection: 'New Collection',
     description: 'A hand-knotted flower rug with a bold geometric border.',
@@ -121,6 +124,7 @@ export const RUGS = [
         id: 'rug4',
         label: 'Grey',
         swatch: 'linear-gradient(135deg, #737271 0 50%, #ecebeb 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug4.webp',
         sizes: [
           { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug4/rug-150x80.glb', usdz: './assets/models/rug4/rug-150x80.usdz' },
           { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug4/rug-160x230.glb', usdz: './assets/models/rug4/rug-160x230.usdz' },
@@ -133,6 +137,7 @@ export const RUGS = [
         id: 'rug10',
         label: 'Beige & White',
         swatch: 'linear-gradient(135deg, #d8c4a5 0 50%, #f8f4ec 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug10.webp',
         sizes: [
           { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug10/rug-150x80.glb', usdz: './assets/models/rug10/rug-150x80.usdz' },
           { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug10/rug-120x180.glb', usdz: './assets/models/rug10/rug-120x180.usdz' },
