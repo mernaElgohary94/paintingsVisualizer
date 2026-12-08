@@ -135,7 +135,7 @@ export const RUGS = [
       
       {
         id: 'rug10',
-        label: 'Beige & White',
+        label: 'Beige',
         swatch: 'linear-gradient(135deg, #d8c4a5 0 50%, #f8f4ec 50% 100%)',
         thumbnail: './assets/thumbnails/colorways/rug10.webp',
         sizes: [
@@ -158,8 +158,9 @@ export const RUGS = [
     colors: [
        {
         id: 'rug2',
-        label: 'Grey',
+        label: 'Beige',
         swatch: 'linear-gradient(135deg, #f5dfca 0 50%, #ecebeb 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug2-2.webp',
         sizes: [
           { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug2/rug-150x80.glb', usdz: './assets/models/rug2/rug-150x80.usdz' },
           { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug2/rug-160x230.glb', usdz: './assets/models/rug2/rug-160x230.usdz' },
@@ -170,8 +171,9 @@ export const RUGS = [
       
       {
         id: 'rug22',
-        label: 'Grey & White',
+        label: 'Grey',
         swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug2.webp',
         sizes: [
         { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/grey-white/rug-150x80.glb', usdz: './assets/models/grey-white/rug-150x80.usdz' },
         { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/grey-white/rug-160x230.glb', usdz: './assets/models/grey-white/rug-160x230.usdz' },
@@ -190,8 +192,9 @@ export const RUGS = [
     colors: [
        {
         id: 'rug3',
-        label: 'beige',
+        label: 'Beige',
         swatch: 'linear-gradient(135deg, #f5dfca 0 50%, #ecebeb 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug3.webp',
        sizes: [
         { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug3/rug-150x80.glb', usdz: './assets/models/rug3/rug-150x80.usdz' },
         { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug3/rug-160x230.glb', usdz: './assets/models/rug3/rug-160x230.usdz' },
@@ -204,8 +207,9 @@ export const RUGS = [
       
       {
         id: 'rug6',
-        label: 'Grey & White',
+        label: 'Grey',
         swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug6.webp',
         sizes: [
         { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug6/rug-150x80.glb', usdz: './assets/models/rug6/rug-150x80.usdz' },
         { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug6/rug-160x230.glb', usdz: './assets/models/rug6/rug-160x230.usdz' },
@@ -223,8 +227,9 @@ export const RUGS = [
     colors: [
        {
         id: 'rug5',
-        label: 'beige',
+        label: 'Beige',
         swatch: 'linear-gradient(135deg, #f5dfca 0 50%, #ecebeb 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug5.webp',
         sizes: [
         { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug5/rug-150x80.glb', usdz: './assets/models/rug5/rug-150x80.usdz' },
         { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug5/rug-120x180.glb', usdz: './assets/models/rug5/rug-120x180.usdz' },
@@ -236,8 +241,9 @@ export const RUGS = [
       
       {
         id: 'rug5G',
-        label: 'Grey & White',
+        label: 'Grey',
         swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug5-2.webp',
         sizes: [
         { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug5G/rug-150x80.glb', usdz: './assets/models/rug5G/rug-150x80.usdz' },
         { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug5G/rug-120x180.glb', usdz: './assets/models/rug5G/rug-120x180.usdz' },
@@ -256,8 +262,9 @@ export const RUGS = [
     colors: [
        {
         id: 'rug7',
-        label: 'beige',
+        label: 'Grey',
         swatch: 'linear-gradient(135deg, #f5dfca 0 50%, #ecebeb 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug7.webp',
         sizes: [
         { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug7/rug-150x80.glb', usdz: './assets/models/rug7/rug-150x80.usdz' },
         { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug7/rug-160x230.glb', usdz: './assets/models/rug7/rug-160x230.usdz' },
@@ -268,8 +275,9 @@ export const RUGS = [
       
       {
         id: 'rug11',
-        label: 'Grey & White',
+        label: 'Grey & Beige',
         swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug11.webp',
         sizes: [
           { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug11/rug-160x230.glb', usdz: './assets/models/rug11/rug-160x230.usdz' },
           { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug11/rug-200x290.glb', usdz: './assets/models/rug11/rug-200x290.usdz' },
@@ -279,8 +287,9 @@ export const RUGS = [
       },
       {
         id: 'rug13',
-        label: 'Grey & White',
+        label: 'Beige',
         swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug13.webp',
         sizes: [
           { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug13/rug-160x230.glb', usdz: './assets/models/rug13/rug-160x230.usdz' },
           { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug13/rug-200x290.glb', usdz: './assets/models/rug13/rug-200x290.usdz' },
@@ -299,8 +308,9 @@ export const RUGS = [
     colors: [
        {
         id: 'rug9',
-        label: 'beige',
+        label: 'Grey',
         swatch: 'linear-gradient(135deg, #f5dfca 0 50%, #ecebeb 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug9.webp',
         sizes: [
           { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug9/rug-150x80.glb', usdz: './assets/models/rug9/rug-150x80.usdz' },
           { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9/rug-120x180.glb', usdz: './assets/models/rug9/rug-120x180.usdz' },
@@ -312,8 +322,9 @@ export const RUGS = [
       
       {
         id: 'rug9B',
-        label: 'Grey & White',
+        label: 'Beige',
         swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug9-2.webp',
         sizes: [
         { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug9B/rug-150x80.glb', usdz: './assets/models/rug9B/rug-150x80.usdz' },
         { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9B/rug-120x180.glb', usdz: './assets/models/rug9B/rug-120x180.usdz' },
@@ -332,7 +343,8 @@ export const RUGS = [
     colors: [
        {
         id: 'rug12',
-        label: 'beige',
+        label: 'Beige',
+        thumbnail: './assets/thumbnails/colorways/rug12.webp',
         swatch: 'linear-gradient(135deg, #f5dfca 0 50%, #ecebeb 50% 100%)',
         sizes: [
           { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug12/rug-160x230.glb', usdz: './assets/models/rug12/rug-160x230.usdz' },
@@ -344,8 +356,9 @@ export const RUGS = [
       
       {
         id: 'rug12G',
-        label: 'Grey & White',
+        label: 'Grey',
         swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug12-2.webp',
         sizes: [
         { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug12G/rug-160x230.glb', usdz: './assets/models/rug12G/rug-160x230.usdz' },
         { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug12G/rug-200x290.glb', usdz: './assets/models/rug12G/rug-200x290.usdz' },
