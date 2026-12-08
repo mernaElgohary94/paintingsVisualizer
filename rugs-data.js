@@ -83,34 +83,41 @@ export const RUGS = [
 
 
   //***********NEW COLLECTION  */
+  
   {
-    slug: 'beige-orange-rug',  //**rug 1 */
-    name: 'Beige Orange Rug',
+    slug: 'colorway-test1-rug',
+    name: 'Colorway Test Rug',
     collection: 'New Collection',
-    description: 'A hand-knotted flower rug with a bold geometric border.',
-    sizes: [
-      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/beige-orange/rug-150x80.glb', usdz: './assets/models/beige-orange/rug-150x80.usdz' },
-      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/beige-orange/rug-160x230.glb', usdz: './assets/models/beige-orange/rug-160x230.usdz' },
-      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/beige-orange/rug-200x290.glb', usdz: './assets/models/beige-orange/rug-200x290.usdz' },
-      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/beige-orange/rug-240x340.glb', usdz: './assets/models/beige-orange/rug-240x340.usdz' },
+    description: 'Test the color selector before grouping any live rug products.',
+    colors: [
+       {
+        id: 'rug1',
+        label: 'Beige',
+        swatch: 'linear-gradient(135deg, #737271 0 50%, #ecebeb 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug1.webp',
+        sizes: [
+          { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/beige-orange/rug-150x80.glb', usdz: './assets/models/beige-orange/rug-150x80.usdz' },
+          { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/beige-orange/rug-160x230.glb', usdz: './assets/models/beige-orange/rug-160x230.usdz' },
+          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/beige-orange/rug-200x290.glb', usdz: './assets/models/beige-orange/rug-200x290.usdz' },
+          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/beige-orange/rug-240x340.glb', usdz: './assets/models/beige-orange/rug-240x340.usdz' },
+        ],
+      },
+      
+      {
+        id: 'rug8',
+        label: 'Grey',
+        swatch: 'linear-gradient(135deg, #d8c4a5 0 50%, #f8f4ec 50% 100%)',
+        thumbnail: './assets/thumbnails/colorways/rug8.webp',
+         sizes: [
+          { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug8/rug-150x80.glb', usdz: './assets/models/rug8/rug-150x80.usdz' },
+          { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug8/rug-120x180.glb', usdz: './assets/models/rug8/rug-120x180.usdz' },
+          { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug8/rug-160x230.glb', usdz: './assets/models/rug8/rug-160x230.usdz' },
+          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug8/rug-200x290.glb', usdz: './assets/models/rug8/rug-200x290.usdz' },
+          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug8/rug-240x340.glb', usdz: './assets/models/rug8/rug-240x340.usdz' },
+        ],
+      },
     ],
   },
-
- 
-   {
-    slug: 'rug8-rug',
-    name: 'Rug 8 Rug',
-    collection: 'New Collection',
-    description: 'A hand-knotted flower rug with a bold geometric border.',
-    sizes: [
-      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug8/rug-150x80.glb', usdz: './assets/models/rug8/rug-150x80.usdz' },
-      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug8/rug-120x180.glb', usdz: './assets/models/rug8/rug-120x180.usdz' },
-      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug8/rug-160x230.glb', usdz: './assets/models/rug8/rug-160x230.usdz' },
-      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug8/rug-200x290.glb', usdz: './assets/models/rug8/rug-200x290.usdz' },
-      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug8/rug-240x340.glb', usdz: './assets/models/rug8/rug-240x340.usdz' },
-    ],
-  },
- 
 
   // Test product only: demonstrates optional color choices without changing
   // any of the catalog entries above. It reuses the existing colorway assets.
