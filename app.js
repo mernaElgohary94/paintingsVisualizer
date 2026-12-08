@@ -37,14 +37,19 @@ let activeVariant = availableSizes()[Math.min(1, availableSizes().length - 1)];
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 const isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const AR_LAUNCH_TIMEOUT_MS = 15000;
-let arLaunchResetTimer;
+const MODEL_LOAD_TIMEOUT_MS = 30000;
+let launchButtonResetTimer;
+let launchButtonLoadingReason = null;
+let pendingModelUrl = null;
 
 function arLaunchLabel() {
   return `View ${activeVariant.label} in AR`;
 }
 
 function resetArLaunchButton() {
-  window.clearTimeout(arLaunchResetTimer);
+  window.clearTimeout(launchButtonResetTimer);
+  launchButtonLoadingReason = null;
+  pendingModelUrl = null;
   launchButton.disabled = false;
   launchButton.classList.remove('is-loading');
   launchButton.removeAttribute('aria-busy');
@@ -52,18 +57,40 @@ function resetArLaunchButton() {
 }
 
 function setArLaunchLoading() {
-  if (launchButton.disabled) return false;
+  if (launchButtonLoadingReason) return false;
 
+  launchButtonLoadingReason = 'ar';
   launchButton.disabled = true;
   launchButton.classList.add('is-loading');
   launchButton.setAttribute('aria-busy', 'true');
   launchButton.textContent = 'Loading…';
-  arLaunchResetTimer = window.setTimeout(resetArLaunchButton, AR_LAUNCH_TIMEOUT_MS);
+  launchButtonResetTimer = window.setTimeout(resetArLaunchButton, AR_LAUNCH_TIMEOUT_MS);
   return true;
 }
 
+function setModelLoading(modelUrlToLoad) {
+  window.clearTimeout(launchButtonResetTimer);
+  launchButtonLoadingReason = 'model';
+  pendingModelUrl = modelUrlToLoad;
+  launchButton.disabled = true;
+  launchButton.classList.add('is-loading');
+  launchButton.setAttribute('aria-busy', 'true');
+  launchButton.textContent = 'Loading…';
+  launchButtonResetTimer = window.setTimeout(resetArLaunchButton, MODEL_LOAD_TIMEOUT_MS);
+}
+
 viewer.addEventListener('ar-status', ({ detail }) => {
-  if (detail.status === 'failed') resetArLaunchButton();
+  if (detail.status === 'failed' && launchButtonLoadingReason === 'ar') resetArLaunchButton();
+});
+
+viewer.addEventListener('load', () => {
+  if (launchButtonLoadingReason === 'model' && viewer.src === pendingModelUrl) {
+    resetArLaunchButton();
+  }
+});
+
+viewer.addEventListener('error', () => {
+  if (launchButtonLoadingReason === 'model') resetArLaunchButton();
 });
 
 function productUrl(variant) {
@@ -137,9 +164,11 @@ function openArOrQr() {
   qrDialog.showModal();
 }
 
-function selectVariant(variant) {
+function selectVariant(variant, { showLoading = true } = {}) {
   activeVariant = variant;
-  viewer.src = modelUrl(variant);
+  const nextModelUrl = modelUrl(variant);
+  if (showLoading) setModelLoading(nextModelUrl);
+  viewer.src = nextModelUrl;
   // Quick Look receives the authored USDZ; Scene Viewer continues to receive
   // the GLB supplied by src on Android.
   if (isIosDevice && variant.usdz) {
@@ -222,6 +251,6 @@ function selectColor(color) {
 
 renderColorOptions();
 renderSizeOptions();
-selectVariant(initialVariant);
+selectVariant(initialVariant, { showLoading: false });
 launchButton.addEventListener('click', openArOrQr);
 qrDialog.querySelector('.dialog-close').addEventListener('click', () => qrDialog.close());
