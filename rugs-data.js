@@ -107,35 +107,8 @@ export const RUGS = [
       { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug8/rug-240x340.glb', usdz: './assets/models/rug8/rug-240x340.usdz' },
     ],
   },
-  {
-    slug: 'rug9-rug',
-    name: 'Rug 9 Rug',
-    collection: 'New Collection',
-    description: 'A hand-knotted flower rug with a bold geometric border.',
-    sizes: [
-      { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug9/rug-150x80.glb', usdz: './assets/models/rug9/rug-150x80.usdz' },
-      { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9/rug-120x180.glb', usdz: './assets/models/rug9/rug-120x180.usdz' },
-      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9/rug-160x230.glb', usdz: './assets/models/rug9/rug-160x230.usdz' },
-      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug9/rug-200x290.glb', usdz: './assets/models/rug9/rug-200x290.usdz' },
-      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug9/rug-240x340.glb', usdz: './assets/models/rug9/rug-240x340.usdz' },
-    ],
-  },
-  
-   
-  {
-    slug: 'rug12-rug',
-    name: 'Rug 12 Rug',
-    collection: 'New Collection',
-    description: 'A hand-knotted flower rug with a bold geometric border.',
-    sizes: [
-      { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug12/rug-160x230.glb', usdz: './assets/models/rug12/rug-160x230.usdz' },
-      { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug12/rug-200x290.glb', usdz: './assets/models/rug12/rug-200x290.usdz' },
-      { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug12/rug-240x340.glb', usdz: './assets/models/rug12/rug-240x340.usdz' },
-      { id: '400x500', label: '400 × 500 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug12/rug-400x500.glb', usdz: './assets/models/rug12/rug-400x500.usdz' },
-    ],
-  },
+ 
 
-   
   // Test product only: demonstrates optional color choices without changing
   // any of the catalog entries above. It reuses the existing colorway assets.
   {
@@ -310,6 +283,69 @@ export const RUGS = [
           { id: '300x400', label: '300 × 400 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug13/rug-300x400.glb', usdz: './assets/models/rug13/rug-300x400.usdz' },
           { id: '400x500', label: '400 × 500 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug13/rug-400x500.glb', usdz: './assets/models/rug13/rug-400x500.usdz' },
         ],
+      },
+    ],
+  },
+  {
+    slug: 'colorway-t7-rug',
+    name: 'Colorway Test Rug',
+    collection: 'New Collection',
+    description: 'Test the color selector before grouping any live rug products.',
+    colors: [
+       {
+        id: 'rug9',
+        label: 'beige',
+        swatch: 'linear-gradient(135deg, #f5dfca 0 50%, #ecebeb 50% 100%)',
+        sizes: [
+          { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug9/rug-150x80.glb', usdz: './assets/models/rug9/rug-150x80.usdz' },
+          { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9/rug-120x180.glb', usdz: './assets/models/rug9/rug-120x180.usdz' },
+          { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9/rug-160x230.glb', usdz: './assets/models/rug9/rug-160x230.usdz' },
+          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug9/rug-200x290.glb', usdz: './assets/models/rug9/rug-200x290.usdz' },
+          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug9/rug-240x340.glb', usdz: './assets/models/rug9/rug-240x340.usdz' },
+        ],
+      },
+      
+      {
+        id: 'rug9B',
+        label: 'Grey & White',
+        swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        sizes: [
+        { id: '150x80', label: '150 × 80 cm', imperial: "4' 11\" × 2' 7\"", glb: './assets/models/rug9B/rug-150x80.glb', usdz: './assets/models/rug9B/rug-150x80.usdz' },
+        { id: '120x180', label: '120 × 180 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9B/rug-120x180.glb', usdz: './assets/models/rug9B/rug-120x180.usdz' },
+        { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug9B/rug-160x230.glb', usdz: './assets/models/rug9B/rug-160x230.usdz' },
+        { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug9B/rug-200x290.glb', usdz: './assets/models/rug9B/rug-200x290.usdz' },
+        { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug9B/rug-240x340.glb', usdz: './assets/models/rug9B/rug-240x340.usdz' },
+      ],
+      },
+    ],
+  },
+  {
+    slug: 'colorway-t8-rug',
+    name: 'Colorway Test Rug',
+    collection: 'New Collection',
+    description: 'Test the color selector before grouping any live rug products.',
+    colors: [
+       {
+        id: 'rug12',
+        label: 'beige',
+        swatch: 'linear-gradient(135deg, #f5dfca 0 50%, #ecebeb 50% 100%)',
+        sizes: [
+          { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug12/rug-160x230.glb', usdz: './assets/models/rug12/rug-160x230.usdz' },
+          { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug12/rug-200x290.glb', usdz: './assets/models/rug12/rug-200x290.usdz' },
+          { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug12/rug-240x340.glb', usdz: './assets/models/rug12/rug-240x340.usdz' },
+          { id: '400x500', label: '400 × 500 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/rug12/rug-400x500.glb', usdz: './assets/models/rug12/rug-400x500.usdz' },
+        ],
+      },
+      
+      {
+        id: 'rug12G',
+        label: 'Grey & White',
+        swatch: 'linear-gradient(135deg, #84817c 0 50%, #f8f4ec 50% 100%)',
+        sizes: [
+        { id: '160x230', label: '160 × 230 cm', imperial: "3' 11\" × 5' 11\"", glb: './assets/models/rug12G/rug-160x230.glb', usdz: './assets/models/rug12G/rug-160x230.usdz' },
+        { id: '200x290', label: '200 × 290 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/rug12G/rug-200x290.glb', usdz: './assets/models/rug12G/rug-200x290.usdz' },
+        { id: '240x340', label: '240 × 340 cm', imperial: "7' 10\" × 11' 2\"", glb: './assets/models/rug12G/rug-240x340.glb', usdz: './assets/models/rug12G/rug-240x340.usdz' },
+      ],
       },
     ],
   },
