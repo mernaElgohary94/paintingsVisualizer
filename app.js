@@ -112,6 +112,11 @@ function modelUrl(variant) {
   return assetUrl(variant.glb);
 }
 
+function colorThumbnailUrl(color) {
+  const defaultThumbnail = `./assets/thumbnails/colorways/${activeRug.slug}-${color.id}.jpg`;
+  return assetUrl(color.thumbnail || defaultThumbnail);
+}
+
 function openArOrQr() {
   if (isMobileDevice) {
     // model-viewer owns the supported Scene Viewer intent, including its
@@ -178,14 +183,17 @@ function renderColorOptions() {
     input.checked = color.id === activeColor.id;
     input.addEventListener('change', () => selectColor(color));
 
-    const swatch = document.createElement('span');
-    swatch.className = 'color-swatch';
-    swatch.style.setProperty('--swatch', color.swatch);
-    swatch.setAttribute('aria-hidden', 'true');
+    const thumbnail = document.createElement('img');
+    thumbnail.className = 'color-thumbnail';
+    thumbnail.src = colorThumbnailUrl(color);
+    thumbnail.alt = '';
+    thumbnail.width = 48;
+    thumbnail.height = 62;
+    thumbnail.loading = 'lazy';
 
     const text = document.createElement('span');
     text.textContent = color.label;
-    label.append(input, swatch, text);
+    label.append(input, thumbnail, text);
     colorOptions.append(label);
   });
 }
