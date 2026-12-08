@@ -129,6 +129,11 @@ legend { margin-bottom: 12px; font-weight: 700; }
   model-viewer { min-height: 450px; }
   .viewer-note { left: 20px; }
   .details-panel { max-width: none; padding: 42px 24px 54px; }
+  /* The QR landing page should end with its controls rather than reserving
+     an extra viewport-height area below them. */
+  .ar-launch-page { display: block; min-height: 0; padding: 20px 20px 32px; }
+  .ar-launch { width: 100%; }
+  .ar-launch .launch-ar:last-child { margin-bottom: 0; }
 }
 @media (max-width: 480px) {
   .brand-logo { width: 160px; }

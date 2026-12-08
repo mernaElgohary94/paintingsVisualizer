@@ -30,6 +30,9 @@
         environment-image="neutral"
         tone-mapping="NoToneMapping"
         alt="The selected rug in AR">
+        <!-- Replaces model-viewer's built-in AR cube. The page button below
+             is the only AR launch control. -->
+        <button slot="ar-button" class="viewer-ar-button" type="button" aria-hidden="true" tabindex="-1" hidden></button>
         <div class="ar-placement-guide" role="status" aria-live="polite">
           <div class="ar-placement-motion" aria-hidden="true">
             <span class="ar-placement-arrow">‹</span>
@@ -43,7 +46,7 @@
           <span class="ar-placement-copy">Move your phone slowly to find the floor</span>
         </div>
       </model-viewer>
-      <button id="ar-launch" class="launch-ar" type="button" hidden>View in AR</button>
+      <button id="ar-launch" class="launch-ar" type="button" hidden>View in your room</button>
       <a id="ar-fallback" class="launch-ar" href="/index.html">Return to product preview</a>
     </main>
     <script type="module" src="/ar.js"></script>

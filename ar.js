@@ -52,7 +52,7 @@ function resetArLaunchButton() {
   arLaunch.disabled = false;
   arLaunch.classList.remove('is-loading');
   arLaunch.removeAttribute('aria-busy');
-  arLaunch.textContent = 'View in AR';
+  arLaunch.textContent = 'View in your room';
 }
 
 function setArLaunchLoading() {

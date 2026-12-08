@@ -43,7 +43,7 @@ let launchButtonLoadingReason = null;
 let pendingModelUrl = null;
 
 function arLaunchLabel() {
-  return `View ${activeVariant.label} in AR`;
+  return `View ${activeVariant.label} in your room`;
 }
 
 function resetArLaunchButton() {

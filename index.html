@@ -34,6 +34,9 @@
           interaction-prompt-style="wiggle"
           interaction-prompt-threshold="0"
           alt="The rug in the selected size">
+          <!-- Replaces model-viewer's built-in AR cube. The red page button is
+               the only AR launch control. -->
+          <button slot="ar-button" class="viewer-ar-button" type="button" aria-hidden="true" tabindex="-1" hidden></button>
           <div class="ar-placement-guide" role="status" aria-live="polite">
             <div class="ar-placement-motion" aria-hidden="true">
               <span class="ar-placement-arrow">‹</span>
@@ -72,7 +75,7 @@
           <div id="size-options" class="size-options"></div>
         </fieldset>
 
-        <button id="launch-ar" class="launch-ar" type="button">View in AR</button>
+        <button id="launch-ar" class="launch-ar" type="button">View in your room</button>
         <p class="compatibility">AR opens on compatible iPhone, iPad, and Android devices. A 3D preview remains available everywhere else.</p>
       </section>
     </main>
