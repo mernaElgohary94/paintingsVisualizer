@@ -11,7 +11,7 @@ export const RUGS = [
     description: '',
     sizes: [
      
-      { id: '40x50', label: '40 × 50 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/painting1/painting-40x50.glb', usdz: './assets/models/painting1/painting-40x50.usdz' },
+      { id: '40x60', label: '40 × 60 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/painting1/painting-40x60.glb', usdz: './assets/models/painting1/painting-40x60.usdz' },
       { id: '60x80', label: '60 × 80 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/painting1/painting-60x80.glb', usdz: './assets/models/painting1/painting-60x80.usdz' },
 
     ],
