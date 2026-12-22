@@ -35,7 +35,6 @@ function availableSizes() {
 let activeVariant = availableSizes()[Math.min(1, availableSizes().length - 1)];
 
 const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-const isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 const AR_LAUNCH_TIMEOUT_MS = 15000;
 const MODEL_LOAD_TIMEOUT_MS = 30000;
 let launchButtonResetTimer;
@@ -169,13 +168,9 @@ function selectVariant(variant, { showLoading = true } = {}) {
   const nextModelUrl = modelUrl(variant);
   if (showLoading) setModelLoading(nextModelUrl);
   viewer.src = nextModelUrl;
-  // Quick Look receives the authored USDZ; Scene Viewer continues to receive
-  // the GLB supplied by src on Android.
-  if (isIosDevice && variant.usdz) {
-    viewer.setAttribute('ios-src', assetUrl(variant.usdz));
-  } else {
-    viewer.removeAttribute('ios-src');
-  }
+  // Generate a wall-anchored USDZ from the GLB for Quick Look instead of
+  // passing the existing floor-oriented USDZ directly.
+  viewer.removeAttribute('ios-src');
   viewer.alt = `${activeRug.name}, ${variant.label}`;
   selectedLabel.textContent = variant.label;
   if (selectedImperial) selectedImperial.textContent = variant.imperial;

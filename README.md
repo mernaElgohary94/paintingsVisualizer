@@ -21,6 +21,11 @@ Keep each size's geometry authored in **real-world meters** — a 160 × 230 cm 
 be exactly 1.6 × 2.3 meters in the GLB. The page uses `ar-scale="fixed"`, which prevents
 accidental resizing in AR.
 
+Both AR entry pages use `ar-placement="wall"` for vertical surface placement.
+For wall art, author the GLB upright (Y up, front facing +Z, back facing -Z);
+the back of the model is placed against the wall. Existing flat rug assets
+must be reoriented or replaced with upright painting assets before use as wall art.
+
 ## URLs
 
 Each rug gets its own shareable link, all served by this one app:
@@ -54,8 +59,8 @@ npx serve .
 ```
 
 For device AR testing, deploy to any HTTPS host. On iPhone and iPad, `model-viewer`
-generates a temporary USDZ from the selected GLB when the visitor starts Apple Quick
-Look; no Blender-authored USDZ is used. Compatible Android devices open the GLB in
+generates a temporary wall-anchored USDZ from the selected GLB when the visitor starts
+Apple Quick Look; the existing floor-oriented USDZ files are not used. Compatible Android devices open the GLB in
 Google Scene Viewer, which provides its native AR and object-view controls. Desktop and
 unsupported devices retain the interactive 3D view.
 

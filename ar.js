@@ -10,7 +10,6 @@ const selected = availableSizes.find((variant) => variant.id === params.get('siz
   || availableSizes[Math.min(1, availableSizes.length - 1)];
 const assetUrl = (path) => new URL(path, window.location.origin).href;
 const modelUrl = assetUrl(selected.glb);
-const usdzUrl = selected.usdz ? assetUrl(selected.usdz) : null;
 
 const eyebrow = document.querySelector('#ar-eyebrow');
 const title = document.querySelector('#ar-title');
@@ -98,12 +97,11 @@ function prepareArButton() {
 }
 
 if (isIos) {
-  // Quick Look opens the authored USDZ, while the GLB remains the page preview.
+  // Quick Look generates a wall-anchored USDZ from the selected GLB.
   title.textContent = 'Ready for AR';
-  status.textContent = `Tap below to view the ${selected.label} rug in your room.`;
+  status.textContent = `Tap below to view the ${selected.label} rug on your wall.`;
   prepareArButton();
   arViewer.src = modelUrl;
-  if (usdzUrl) arViewer.setAttribute('ios-src', usdzUrl);
   arViewer.alt = `${activeRug.name}, ${selected.label}`;
   arViewer.hidden = false;
 } else if (isAndroid && !params.has('fallback')) {
