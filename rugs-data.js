@@ -5,22 +5,15 @@
 // point each size at the right files. No other file needs to change.
 export const RUGS = [
   {
-    slug: 'sand-rug',
-    name: 'Sand Rug',
-    collection: 'Turkish Rugs Collection',
-    description: 'A warm, textural wool rug with a subtle hand-drawn grid.',
+    slug: 'قصيدة-بردة-الإمام-البوصيرى',
+    name: 'قصيدة بردة الإمام البوصيرى',
+    collection: 'Paintings Collection',
+    description: '',
     sizes: [
-      {
-        id: '150x225',
-        label: '150 × 225 cm',
-        imperial: "4' 11\" × 7' 5\"",
-        glb: './assets/models/sand-rug/rug-150x225.glb',
-        usdz: './assets/models/sand-rug/rug-150x225.usdz',
-      },
-      { id: '200x300', label: '200 × 300 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/sand-rug/rug-200x300.glb', usdz: './assets/models/sand-rug/rug-200x300.usdz' },
-      { id: '250x350', label: '250 × 350 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/sand-rug/rug-250x350.glb', usdz: './assets/models/sand-rug/rug-250x350.usdz' },
-      { id: '300x400', label: '300 × 400 cm', imperial: "8' 2\" × 11' 6\"", glb: './assets/models/sand-rug/rug-300x400.glb', usdz: './assets/models/sand-rug/rug-300x400.usdz' },
-      { id: '300x500', label: '300 × 500 cm', imperial: "9' 10\" × 13' 1\"", glb: './assets/models/sand-rug/rug-300x500.glb', usdz: './assets/models/sand-rug/rug-300x500.usdz'},
+     
+      { id: '40x50', label: '40 × 50 cm', imperial: "6' 7\" × 9' 10\"", glb: './assets/models/painting1/painting-40x50.glb', usdz: './assets/models/painting1/painting-40x50.usdz' },
+      { id: '60x80', label: '60 × 80 cm', imperial: "6' 7\" × 9' 6\"", glb: './assets/models/painting1/painting-60x80.glb', usdz: './assets/models/painting1/painting-60x80.usdz' },
+
     ],
   },
 
